@@ -92,15 +92,19 @@ Ausprobieren ohne LinkedIn-Zugang und ohne Claude: `python start.py --quelle dem
 
 ## Voraussetzungen
 
-| Was | Warum |
-|---|---|
-| **LinkedIn-Konto mit Standort EU/EWR oder Schweiz** | Die Member Data Portability API existiert wegen des EU Digital Markets Act (DMA) und steht nur Mitgliedern aus diesen Regionen zur Verfügung. |
-| **LinkedIn-Developer-App** mit dem Produkt *Member Data Portability API (Member)* | Liefert die Liste gespeicherter Posts (siehe nächster Abschnitt). |
-| **Python ≥ 3.11** | Pipeline, Pakete, Tests. |
-| **[Claude Code](https://docs.claude.com/en/docs/claude-code) CLI** (`claude` im PATH, eingeloggt) | Analyse der Posts. Läuft headless über `claude -p` mit deinem Claude-Abo – kein separater API-Key nötig. |
-| **[Obsidian](https://obsidian.md)** + Community-Plugin **Dataview** | Anzeigen des Vaults; Dataview für Dashboard und Autorenseiten. |
+| Was | Wofür | Pflicht? |
+|---|---|---|
+| **LinkedIn-Konto mit Standort EU/EWR oder Schweiz** | Die Member Data Portability API existiert wegen des EU Digital Markets Act (DMA) und steht nur Mitgliedern aus diesen Regionen zur Verfügung. | für `--quelle linkedin` |
+| **LinkedIn-Developer-App** mit dem Produkt *Member Data Portability API (Member)* und einem Access Token | Liefert die Liste gespeicherter Posts ([Anleitung unten](#linkedin-api-freischalten-schritt-für-schritt)). | für `--quelle linkedin` |
+| **Python ≥ 3.11** und **Git** | Pipeline, Pakete, Tests. Externe Python-Pakete werden über `requirements.txt` installiert: nur `pyyaml`, `mcp` und `pytest`. | ja |
+| **[Node.js](https://nodejs.org) ≥ 18** | Wird nur für die Installation von Claude Code gebraucht. | ja |
+| **[Claude Code](https://docs.claude.com/en/docs/claude-code) CLI** mit Claude-Abo (Pro/Max) oder Anthropic-Konto | Analysiert die Posts. Läuft headless über `claude -p`. Installation: `npm install -g @anthropic-ai/claude-code`, danach einmal `claude` starten und einloggen. | ja (außer im Demo-Modus) |
+| **[Obsidian](https://obsidian.md)** (kostenlos, Windows/macOS/Linux) | Zum Lesen und Navigieren des erzeugten Wissensgraphen: Notizen, Links, Graph-Ansicht ([Einrichtung unten](#obsidian-einrichten)). | empfohlen |
+| Obsidian-Community-Plugin **[Dataview](https://github.com/blacksmithgu/obsidian-dataview)** | Ohne Dataview bleiben Dashboard und Autorenseiten leer, weil sie aus Dataview-Abfragen bestehen. Die Post- und Themennotizen funktionieren auch ohne. | empfohlen |
 
-Ohne API-Zugang funktioniert das Projekt trotzdem: Mit `--quelle urls` liest es Post-Links aus `data/manual_urls.txt`.
+Die Notizen sind normale Markdown-Dateien. Obsidian ist zum Ansehen gedacht, die Pipeline selbst braucht es nicht.
+
+Ohne API-Zugang funktioniert das Projekt trotzdem: Mit `--quelle urls` liest es Post-Links aus `data/manual_urls.txt`, und `--quelle demo` läuft komplett ohne LinkedIn und ohne Claude.
 
 ---
 
@@ -197,6 +201,17 @@ Test der Installation:
 python -X utf8 -m pytest packages -q
 python start.py --quelle demo          # Beispiel-Vault in demo/LinkedinDemo
 ```
+
+### Obsidian einrichten
+
+1. [Obsidian](https://obsidian.md/download) installieren.
+2. **Vault-Ordner festlegen:** einen vorhandenen Vault verwenden oder einen neuen, leeren Ordner anlegen. Den absoluten Pfad als `VAULT_PATH` in `.env` eintragen. Ohne diese Angabe wird `./vault` im Projektordner verwendet. Die Ordnerstruktur (`Posts/`, `Autoren/`, `Themen/`, `Assets/`, `_Dashboards/`) legt `savedgraph` beim ersten Lauf selbst an.
+3. In Obsidian **„Ordner als Vault öffnen“** wählen und diesen Ordner öffnen. Zum Ausprobieren eignet sich auch der Demo-Vault `demo/LinkedinDemo`.
+4. **Dataview installieren:** *Einstellungen → Community-Plugins → Eingeschränkten Modus deaktivieren → Durchsuchen → „Dataview“ → Installieren → Aktivieren.*
+5. `_Dashboards/Übersicht.md` öffnen. Dort stehen die neuesten Posts, veraltete Posts, Posts je Thema und offene Learnings.
+6. Optional: In der **Graph-Ansicht** (`Strg/Cmd + G`) nach `tag:#linkedin` filtern und nach Tags einfärben, z. B. `#status/veraltet` rot. So siehst du den Wissensgraphen aus Posts, Autoren und Themen.
+
+Tipp: Bilder werden nach `Assets/linkedin/` geladen und eingebettet (`![[…]]`). Unter *Einstellungen → Dateien & Links* ist keine Anpassung nötig.
 
 ---
 
