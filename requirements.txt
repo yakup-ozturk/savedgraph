@@ -1,0 +1,10 @@
+# Alle Pakete editierbar installieren: pip install -r requirements.txt
+-e ./packages/li_core
+-e ./packages/li_source
+-e ./packages/li_content
+-e ./packages/li_media
+-e ./packages/li_store
+-e ./packages/li_obsidian
+-e ./packages/li_mcp
+-e ./apps/cli
+pytest>=8

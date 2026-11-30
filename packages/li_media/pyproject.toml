@@ -1,0 +1,16 @@
+[project]
+name = "li-media"
+version = "0.1.0"
+description = "Bilder von Posts herunterladen und im Vault ablegen"
+requires-python = ">=3.11"
+dependencies = ["li-core", "li-content"]
+
+[project.optional-dependencies]
+test = ["li-source"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

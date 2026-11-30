@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "linkedin": {
+      "command": "python",
+      "args": ["-X", "utf8", "-m", "li_mcp"]
+    }
+  }
+}

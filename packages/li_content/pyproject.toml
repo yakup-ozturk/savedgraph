@@ -1,0 +1,19 @@
+[project]
+name = "li-content"
+version = "0.1.0"
+description = "Inhalt gespeicherter Posts (Autor, Text, Bilder) aus der öffentlichen Ansicht, mit Cache"
+requires-python = ">=3.11"
+dependencies = ["li-core"]
+
+[project.optional-dependencies]
+test = ["li-source"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+li_content = ["fixtures/*"]

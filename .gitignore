@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Persönliche Daten (Post-Cache, Analysen, Status) und erzeugte Vaults
+data/
+vault/
+demo/
+*.sqlite
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# Persönlicher Analysekontext
+config/profile.md

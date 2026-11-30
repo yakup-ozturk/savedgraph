@@ -1,0 +1,80 @@
+[
+  {
+    "activity_id": "7522945597440000000",
+    "title": "Agentic RAG als neues Standardmuster",
+    "summary": "Anna beschreibt, wie ein Agent mehrstufig sucht, Quellen prüft und nachfragt, statt einmalig zu retrieven.",
+    "image_summary": "Diagramm (Dummy): blaue Fläche als Platzhalter für ein Architekturbild.",
+    "key_message": "Mehrstufiges, agentisches Retrieval verbessert die Antwortqualität deutlich.",
+    "learnings": [
+      "Retrieval als Plan mit mehreren Schritten denken",
+      "Quellenprüfung als eigenen Schritt einbauen"
+    ],
+    "topics": [
+      "RAG",
+      "KI-Agenten"
+    ],
+    "currency_status": "aktuell",
+    "currency_note": "Entspricht dem aktuellen Stand.",
+    "successor": "",
+    "sources": [
+      "https://example.com/dummy-quelle"
+    ]
+  },
+  {
+    "activity_id": "7516060227993600001",
+    "title": "MCP: wenige klare Tools statt vieler generischer",
+    "summary": "Ben berichtet von der Anbindung interner Tools an Claude über MCP.",
+    "image_summary": "Grüne Fläche (Dummy).",
+    "key_message": "Toolschnitt entscheidet über die Qualität von Agenten.",
+    "learnings": [
+      "Tools eng und eindeutig schneiden",
+      "Lieber 3 gute als 30 generische Tools"
+    ],
+    "topics": [
+      "MCP",
+      "KI-Agenten"
+    ],
+    "currency_status": "aktuell",
+    "currency_note": "",
+    "successor": "",
+    "sources": []
+  },
+  {
+    "activity_id": "7509174858547200002",
+    "title": "KI-Agenten für Supply-Chain-Risiken",
+    "summary": "Clara zeigt, wie Agenten Lieferantendaten mit Nachrichten abgleichen.",
+    "image_summary": "Gelbe Fläche (Dummy).",
+    "key_message": "Agenten können Lieferkettenrisiken früher sichtbar machen.",
+    "learnings": [
+      "Externe Signale (News) mit Stammdaten verknüpfen"
+    ],
+    "topics": [
+      "Supply Chain",
+      "KI-Agenten"
+    ],
+    "currency_status": "aktuell",
+    "currency_note": "",
+    "successor": "",
+    "sources": []
+  },
+  {
+    "activity_id": "7499027998310400003",
+    "title": "LangChain AgentExecutor Tutorial",
+    "summary": "David erklärt Agenten mit AgentExecutor und ReAct-Prompts.",
+    "image_summary": "Rote Fläche (Dummy).",
+    "key_message": "Klassischer ReAct-Agent mit LangChain.",
+    "learnings": [
+      "ReAct-Grundprinzip verstehen"
+    ],
+    "topics": [
+      "KI-Agenten",
+      "LangChain"
+    ],
+    "currency_status": "veraltet",
+    "currency_note": "Dummy-Beispiel für einen veralteten Ansatz.",
+    "successor": "LangGraph",
+    "sources": [
+      "https://example.com/dummy-quelle"
+    ]
+  }
+]

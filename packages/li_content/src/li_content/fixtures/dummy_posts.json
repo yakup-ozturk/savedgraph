@@ -1,0 +1,42 @@
+{
+  "7522945597440000000": {
+    "author": "Anna Beispiel",
+    "author_url": "https://www.linkedin.com/in/anna-beispiel",
+    "text": "Agentic RAG ist das neue Standardmuster: Statt einmal zu retrieven, plant ein Agent mehrere Suchschritte, prüft Quellen und fragt nach. In unseren Tests stieg die Antwortqualität um 23 %.",
+    "images": [
+      "fixtures/dummy_0.png"
+    ]
+  },
+  "7516060227993600001": {
+    "author": "Ben Platzhalter",
+    "author_url": "https://www.linkedin.com/in/ben-platzhalter",
+    "text": "Wir haben unsere internen Tools per MCP an Claude angebunden. Wichtigste Lektion: wenige, klar geschnittene Tools schlagen 30 generische.",
+    "images": [
+      "fixtures/dummy_1.png"
+    ]
+  },
+  "7509174858547200002": {
+    "author": "Clara Demo",
+    "author_url": "https://www.linkedin.com/in/clara-demo",
+    "text": "Supply-Chain-Transparenz mit KI: Agenten gleichen Lieferantendaten mit Nachrichten ab und erkennen Risiken Wochen früher.",
+    "images": [
+      "fixtures/dummy_2.png"
+    ]
+  },
+  "7499027998310400003": {
+    "author": "David Test",
+    "author_url": "https://www.linkedin.com/in/david-test",
+    "text": "Tutorial: So baust du Agenten mit LangChain AgentExecutor und ReAct-Prompts.",
+    "images": [
+      "fixtures/dummy_3.png"
+    ]
+  },
+  "7456628618035200004": {
+    "author": "Eva Muster",
+    "author_url": "https://www.linkedin.com/in/eva-muster",
+    "text": "Data Mesh in der Praxis: Domänen-Teams besitzen ihre Datenprodukte.",
+    "images": [
+      "fixtures/dummy_4.png"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+[project]
+name = "li-source"
+version = "0.1.0"
+description = "Liste gespeicherter LinkedIn-Posts (DMA-API, manuelle Liste, Dummy)"
+requires-python = ">=3.11"
+dependencies = ["li-core"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+li_source = ["fixtures/*.json"]

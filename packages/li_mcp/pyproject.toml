@@ -1,0 +1,16 @@
+[project]
+name = "li-mcp"
+version = "0.1.0"
+description = "MCP-Server: li_list_saved, li_get_post, li_download_media"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3", "li-core", "li-source", "li-content", "li-media"]
+
+[project.scripts]
+li-mcp = "li_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
