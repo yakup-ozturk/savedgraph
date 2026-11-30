@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Pipeline: LinkedIn → DMA-API → öffentliche Ansicht → Claude Code → Obsidian">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .t { font-size: 16px; font-weight: 700; fill: #1f2328; }
+    .s { font-size: 12.5px; fill: #57606a; }
+    .n { font-size: 14px; font-weight: 700; fill: #fff; }
+    .card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
+  </style>
+  <rect x="1" y="1" width="958" height="218" rx="16" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <!-- 1 LinkedIn -->
+  <rect class="card" x="24" y="40" width="160" height="120" rx="12"/>
+  <rect x="24" y="40" width="160" height="6" rx="3" fill="#0A66C2"/>
+  <circle cx="50" cy="74" r="14" fill="#0A66C2"/><text class="n" x="50" y="79" text-anchor="middle">1</text>
+  <text class="t" x="72" y="80">LinkedIn</text>
+  <text class="s" x="40" y="114">„Gespeichert“-Liste</text>
+  <text class="s" x="40" y="133">deines Kontos</text>
+
+  <!-- 2 DMA API -->
+  <rect class="card" x="210" y="40" width="160" height="120" rx="12"/>
+  <rect x="210" y="40" width="160" height="6" rx="3" fill="#0A66C2"/>
+  <circle cx="236" cy="74" r="14" fill="#0A66C2"/><text class="n" x="236" y="79" text-anchor="middle">2</text>
+  <text class="t" x="258" y="80">DMA-API</text>
+  <text class="s" x="226" y="114">OAuth · on behalf of</text>
+  <text class="s" x="226" y="133">→ URL + Speicherdatum</text>
+
+  <!-- 3 Public view -->
+  <rect class="card" x="396" y="40" width="160" height="120" rx="12"/>
+  <rect x="396" y="40" width="160" height="6" rx="3" fill="#57606a"/>
+  <circle cx="422" cy="74" r="14" fill="#57606a"/><text class="n" x="422" y="79" text-anchor="middle">3</text>
+  <text class="t" x="444" y="80">Inhalt</text>
+  <text class="s" x="412" y="114">öffentliche Post-Ansicht</text>
+  <text class="s" x="412" y="133">→ Text, Autor, Bilder</text>
+
+  <!-- 4 Claude -->
+  <rect class="card" x="582" y="40" width="160" height="120" rx="12"/>
+  <rect x="582" y="40" width="160" height="6" rx="3" fill="#D97757"/>
+  <circle cx="608" cy="74" r="14" fill="#D97757"/><text class="n" x="608" y="79" text-anchor="middle">4</text>
+  <text class="t" x="630" y="80">Claude Code</text>
+  <text class="s" x="598" y="114">Zusammenfassung,</text>
+  <text class="s" x="598" y="133">Themen, Aktualität</text>
+
+  <!-- 5 Obsidian -->
+  <rect class="card" x="768" y="40" width="168" height="120" rx="12"/>
+  <rect x="768" y="40" width="168" height="6" rx="3" fill="#7C3AED"/>
+  <circle cx="794" cy="74" r="14" fill="#7C3AED"/><text class="n" x="794" y="79" text-anchor="middle">5</text>
+  <text class="t" x="816" y="80">Obsidian</text>
+  <text class="s" x="784" y="114">Posts · Autoren · Themen</text>
+  <text class="s" x="784" y="133">→ Wissensgraph</text>
+
+  <g stroke="#57606a" stroke-width="2" marker-end="url(#a)">
+    <line x1="186" y1="100" x2="207" y2="100"/>
+    <line x1="372" y1="100" x2="393" y2="100"/>
+    <line x1="558" y1="100" x2="579" y2="100"/>
+    <line x1="744" y1="100" x2="765" y2="100"/>
+  </g>
+
+  <text class="s" x="480" y="195" text-anchor="middle">je Runde 10 Posts · bereits fertige werden übersprungen · Status in SQLite · „Meine Notizen“ bleiben erhalten</text>
+</svg>

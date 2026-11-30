@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Schema des Wissensgraphen: Themen, Posts und Autoren">
+  <style>
+    text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .tl { font-size: 13px; font-weight: 700; fill: #1f2328; }
+    .pl { font-size: 11.5px; fill: #1f2328; }
+    .al { font-size: 11px; fill: #57606a; }
+    .e  { stroke: #8c959f; stroke-width: 1.6; }
+    .ep { stroke: #7C3AED; stroke-width: 2; stroke-dasharray: 6 4; }
+    .lg { font-size: 12px; fill: #57606a; }
+  </style>
+  <rect x="1" y="1" width="758" height="338" rx="16" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <!-- edges -->
+  <line class="ep" x1="190" y1="95" x2="190" y2="215"/>
+  <line class="ep" x1="380" y1="140" x2="190" y2="215"/>
+  <line class="e" x1="285" y1="70" x2="190" y2="95"/>
+  <line class="e" x1="285" y1="70" x2="380" y2="140"/>
+  <line class="e" x1="480" y1="70" x2="585" y2="95"/>
+  <line class="e" x1="480" y1="70" x2="380" y2="140"/>
+  <line class="e" x1="480" y1="215" x2="380" y2="140"/>
+  <line class="e" x1="480" y1="215" x2="590" y2="225"/>
+  <line class="e" x1="300" y1="205" x2="380" y2="140"/>
+  <line class="e" x1="300" y1="205" x2="190" y2="215"/>
+  <line class="e" x1="95" y1="150" x2="190" y2="95"/>
+  <line class="e" x1="285" y1="70" x2="300" y2="32"/>
+  <line class="e" x1="480" y1="70" x2="525" y2="32"/>
+  <line class="e" x1="480" y1="215" x2="455" y2="275"/>
+  <line class="e" x1="300" y1="205" x2="275" y2="275"/>
+  <line class="e" x1="95" y1="150" x2="70" y2="215"/>
+
+  <!-- topics -->
+  <g fill="#7C3AED">
+    <circle cx="380" cy="140" r="28"/>
+    <circle cx="190" cy="95" r="22"/>
+    <circle cx="585" cy="95" r="22"/>
+    <circle cx="190" cy="215" r="24"/>
+    <circle cx="590" cy="225" r="22"/>
+  </g>
+  <text class="tl" x="380" y="186" text-anchor="middle">KI-Agenten</text>
+  <text class="tl" x="190" y="61" text-anchor="middle">RAG</text>
+  <text class="tl" x="585" y="61" text-anchor="middle">MCP</text>
+  <text class="tl" x="148" y="250" text-anchor="middle">LLM</text>
+  <text class="tl" x="590" y="263" text-anchor="middle">Supply Chain</text>
+
+  <!-- posts -->
+  <g fill="#0A66C2">
+    <circle cx="285" cy="70" r="11"/>
+    <circle cx="480" cy="70" r="11"/>
+    <circle cx="480" cy="215" r="11"/>
+    <circle cx="95" cy="150" r="11"/>
+  </g>
+  <circle cx="300" cy="205" r="11" fill="#e5534b"/>
+  <text class="pl" x="300" y="94">Agentic RAG</text>
+  <text class="pl" x="470" y="106">MCP-Tools</text>
+  <text class="pl" x="498" y="200">SC-Risiken</text>
+  <text class="pl" x="20" y="130">GraphRAG-Praxis</text>
+  <text class="pl" x="310" y="244">AgentExecutor → LangGraph</text>
+
+  <!-- authors -->
+  <g fill="#2da44e">
+    <circle cx="300" cy="32" r="8"/>
+    <circle cx="525" cy="32" r="8"/>
+    <circle cx="455" cy="275" r="8"/>
+    <circle cx="275" cy="275" r="8"/>
+    <circle cx="70" cy="215" r="8"/>
+  </g>
+  <text class="al" x="314" y="36">Anna</text>
+  <text class="al" x="539" y="36">Ben</text>
+  <text class="al" x="469" y="279">Clara</text>
+  <text class="al" x="289" y="279">David</text>
+  <text class="al" x="40" y="236">Eva</text>
+
+  <!-- legend -->
+  <g transform="translate(20 312)">
+    <circle cx="8" cy="0" r="7" fill="#7C3AED"/><text class="lg" x="22" y="4">Thema (Ontologie)</text>
+    <circle cx="150" cy="0" r="6" fill="#0A66C2"/><text class="lg" x="163" y="4">Post</text>
+    <circle cx="215" cy="0" r="6" fill="#e5534b"/><text class="lg" x="228" y="4">Post, veraltet</text>
+    <circle cx="335" cy="0" r="5" fill="#2da44e"/><text class="lg" x="347" y="4">Autor</text>
+    <line x1="400" y1="0" x2="430" y2="0" class="ep"/><text class="lg" x="438" y="4">Oberthema</text>
+    <text class="lg" x="720" y="4" text-anchor="end">Schema · Dummy-Daten</text>
+  </g>
+</svg>
