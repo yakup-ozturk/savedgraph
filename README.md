@@ -80,6 +80,18 @@ python start.py
 
 Then open `demo/LinkedinDemo` or your own vault in Obsidian. Done.
 
+### Choosing what to process
+
+```bash
+python start.py --range 10d      # posts you saved in the last 10 days
+python start.py --range 3m       # … in the last 3 months (default)
+python start.py --status         # only show what is done and what is still open
+```
+
+Ranges: `10d` days · `2w` weeks · `3m` months · `1y` years · `2026-11-01..2026-11-30` fixed dates.
+
+**Why it runs in rounds:** posts are processed in rounds of 10 until the whole range is done. After every round the notes are already in Obsidian – so you can stop at any time (Ctrl+C) and the next start continues where it left off. Posts that are already done are never processed (or paid for) twice. To limit a run, add e.g. `--rounds 2` (= at most 20 posts).
+
 ## What you need
 
 | | | |
