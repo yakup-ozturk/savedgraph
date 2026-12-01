@@ -101,8 +101,21 @@ Ranges: `10d` days · `2w` weeks · `3m` months · `1y` years · `2026-11-01..20
 | <img src="https://cdn.simpleicons.org/claude/D97757" width="28"> | **Claude Code** with a Claude subscription | for the AI analysis |
 | <img src="https://cdn.simpleicons.org/obsidian/7C3AED" width="28"> | **Obsidian** (free) | [setup](docs/obsidian.md) |
 
-## More details
+## Documentation
 
-📘 [LinkedIn API & data access](docs/linkedin-api.md) · 🗂️ [Setting up Obsidian](docs/obsidian.md) · ⚙️ [Technical details, commands & privacy](docs/technical.md)
+| Guide | Contents |
+|---|---|
+| [LinkedIn API & data access](docs/linkedin-api.md) | enabling the API, access token, how on-behalf-of access works |
+| [Setting up Obsidian](docs/obsidian.md) | vault setup, Dataview, note structure, topic ontology |
+| [Technical details](docs/technical.md) | all commands, configuration, architecture, privacy |
 
-<sub>Private open-source project · not affiliated with LinkedIn, Anthropic or Obsidian · [MIT License](LICENSE)</sub>
+## Disclaimer
+
+savedgraph is an independent, personal open-source project. It is not affiliated with, endorsed or sponsored by LinkedIn, Microsoft, Anthropic or Obsidian.
+It only reads the saved posts of your own account. Saved posts are third-party content – keep your vault private and use the tool in line with the [LinkedIn User Agreement](https://www.linkedin.com/legal/user-agreement), at your own risk.
+
+<sub>LinkedIn is a trademark of LinkedIn Corporation. Claude is a trademark of Anthropic, PBC. Obsidian is a trademark of Dynalist Inc. Python is a registered trademark of the Python Software Foundation. All trademarks are used for identification purposes only.</sub>
+
+## License
+
+Released under the [MIT License](LICENSE) · © 2026 Yakup Öztürk
