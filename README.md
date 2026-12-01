@@ -58,7 +58,7 @@ Posts you "save" on LinkedIn are hard to find again: there is **no search**, **n
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="22" align="left" alt="Python">&nbsp;**Install once**
 
 ```bash
-git clone https://github.com/<your-account>/savedgraph.git
+git clone https://github.com/yakup-ozturk/savedgraph.git
 cd savedgraph
 pip install -r requirements.txt
 ```
