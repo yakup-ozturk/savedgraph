@@ -1,82 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Knowledge graph schema: topics, posts and authors">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="Obsidian graph view of saved LinkedIn posts grouped by AI management topics">
   <style>
-    text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
-    .tl { font-size: 13px; font-weight: 700; fill: #1f2328; }
-    .pl { font-size: 11.5px; fill: #1f2328; }
-    .al { font-size: 11px; fill: #57606a; }
-    .e  { stroke: #8c959f; stroke-width: 1.6; }
-    .ep { stroke: #7C3AED; stroke-width: 2; stroke-dasharray: 6 4; }
-    .lg { font-size: 12px; fill: #57606a; }
+    text { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+    .bar { font-size: 13px; fill: #dadada; }
+    .q   { font-size: 12px; fill: #9a9a9a; }
+    .tl  { font-size: 13px; fill: #e6dcff; }
+    .pl  { font-size: 11px; fill: #c8c8c8; }
+    .al  { font-size: 10px; fill: #7fd1cc; }
+    .lg  { font-size: 11.5px; fill: #a0a0a0; }
+    .e   { stroke: #4a4a4a; stroke-width: 1.1; }
+    .eh  { stroke: #a882ff; stroke-width: 1.6; opacity: .9; }
   </style>
-  <rect x="1" y="1" width="758" height="338" rx="16" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <!-- window -->
+  <rect x="1" y="1" width="758" height="428" rx="14" fill="#1e1e1e" stroke="#333"/>
+  <path d="M1 40 V15 a14 14 0 0 1 14 -14 H745 a14 14 0 0 1 14 14 V40 z" fill="#262626"/>
+  <line x1="1" y1="40" x2="759" y2="40" stroke="#333"/>
+  <circle cx="20" cy="20" r="5" fill="#ff5f57"/><circle cx="36" cy="20" r="5" fill="#febc2e"/><circle cx="52" cy="20" r="5" fill="#28c840"/>
+  <text class="bar" x="74" y="25">Graph view</text>
+  <rect x="540" y="9" width="205" height="22" rx="6" fill="#1a1a1a" stroke="#3a3a3a"/>
+  <text class="q" x="552" y="24">🔍  tag:#linkedin</text>
 
   <!-- edges -->
-  <line class="ep" x1="190" y1="95" x2="190" y2="215"/>
-  <line class="ep" x1="380" y1="140" x2="190" y2="215"/>
-  <line class="e" x1="285" y1="70" x2="190" y2="95"/>
-  <line class="e" x1="285" y1="70" x2="380" y2="140"/>
-  <line class="e" x1="480" y1="70" x2="585" y2="95"/>
-  <line class="e" x1="480" y1="70" x2="380" y2="140"/>
-  <line class="e" x1="480" y1="215" x2="380" y2="140"/>
-  <line class="e" x1="480" y1="215" x2="590" y2="225"/>
-  <line class="e" x1="300" y1="205" x2="380" y2="140"/>
-  <line class="e" x1="300" y1="205" x2="190" y2="215"/>
-  <line class="e" x1="95" y1="150" x2="190" y2="95"/>
-  <line class="e" x1="285" y1="70" x2="300" y2="32"/>
-  <line class="e" x1="480" y1="70" x2="525" y2="32"/>
-  <line class="e" x1="480" y1="215" x2="455" y2="275"/>
-  <line class="e" x1="300" y1="205" x2="275" y2="275"/>
-  <line class="e" x1="95" y1="150" x2="70" y2="215"/>
+  <g class="e">
+    <line x1="285" y1="150" x2="200" y2="120"/>
+    <line x1="130" y1="75"  x2="200" y2="120"/>
+    <line x1="300" y1="75"  x2="200" y2="120"/>
+    <line x1="640" y1="65"  x2="560" y2="110"/>
+    <line x1="480" y1="160" x2="560" y2="110"/>
+    <line x1="690" y1="185" x2="560" y2="110"/>
+    <line x1="690" y1="185" x2="610" y2="275"/>
+    <line x1="520" y1="300" x2="610" y2="275"/>
+    <line x1="520" y1="300" x2="390" y2="325"/>
+    <line x1="110" y1="225" x2="170" y2="290"/>
+    <line x1="260" y1="335" x2="170" y2="290"/>
+    <line x1="260" y1="335" x2="390" y2="325"/>
+    <line x1="265" y1="250" x2="170" y2="290"/>
+    <!-- authors -->
+    <line x1="355" y1="95"  x2="285" y2="150"/>
+    <line x1="355" y1="95"  x2="300" y2="75"/>
+    <line x1="575" y1="200" x2="480" y2="160"/>
+    <line x1="575" y1="200" x2="690" y2="185"/>
+    <line x1="470" y1="380" x2="520" y2="300"/>
+    <line x1="150" y1="375" x2="260" y2="335"/>
+    <line x1="150" y1="375" x2="110" y2="225"/>
+  </g>
+  <!-- highlighted: hover on "AI Strategy" -->
+  <g class="eh">
+    <line x1="380" y1="205" x2="285" y2="150"/>
+    <line x1="380" y1="205" x2="480" y2="160"/>
+    <line x1="380" y1="205" x2="265" y2="250"/>
+    <line x1="380" y1="205" x2="390" y2="325"/>
+  </g>
 
   <!-- topics -->
-  <g fill="#7C3AED">
-    <circle cx="380" cy="140" r="28"/>
-    <circle cx="190" cy="95" r="22"/>
-    <circle cx="585" cy="95" r="22"/>
-    <circle cx="190" cy="215" r="24"/>
-    <circle cx="590" cy="225" r="22"/>
+  <circle cx="380" cy="205" r="20" fill="#a882ff" opacity=".18"/>
+  <g fill="#a882ff">
+    <circle cx="380" cy="205" r="14"/>
+    <circle cx="200" cy="120" r="11"/>
+    <circle cx="560" cy="110" r="11"/>
+    <circle cx="610" cy="275" r="10"/>
+    <circle cx="170" cy="290" r="10"/>
+    <circle cx="390" cy="325" r="11"/>
   </g>
-  <text class="tl" x="380" y="186" text-anchor="middle">AI Agents</text>
-  <text class="tl" x="190" y="61" text-anchor="middle">RAG</text>
-  <text class="tl" x="585" y="61" text-anchor="middle">MCP</text>
-  <text class="tl" x="148" y="250" text-anchor="middle">LLM</text>
-  <text class="tl" x="590" y="263" text-anchor="middle">Supply Chain</text>
+  <text class="tl" x="380" y="238" text-anchor="middle" font-weight="600">AI Strategy</text>
+  <text class="tl" x="200" y="148" text-anchor="middle">Change Management</text>
+  <text class="tl" x="560" y="138" text-anchor="middle">AI Agents</text>
+  <text class="tl" x="610" y="302" text-anchor="middle">AI in Sales</text>
+  <text class="tl" x="170" y="317" text-anchor="middle">AI ROI</text>
+  <text class="tl" x="390" y="353" text-anchor="middle">EU AI Act</text>
 
   <!-- posts -->
-  <g fill="#0A66C2">
-    <circle cx="285" cy="70" r="11"/>
-    <circle cx="480" cy="70" r="11"/>
-    <circle cx="480" cy="215" r="11"/>
-    <circle cx="95" cy="150" r="11"/>
+  <g fill="#b3b3b3">
+    <circle cx="285" cy="150" r="5.5"/>
+    <circle cx="130" cy="75"  r="5"/>
+    <circle cx="300" cy="75"  r="5"/>
+    <circle cx="640" cy="65"  r="5"/>
+    <circle cx="480" cy="160" r="5.5"/>
+    <circle cx="690" cy="185" r="5.5"/>
+    <circle cx="520" cy="300" r="5.5"/>
+    <circle cx="110" cy="225" r="5"/>
+    <circle cx="265" cy="250" r="5.5"/>
   </g>
-  <circle cx="300" cy="205" r="11" fill="#e5534b"/>
-  <text class="pl" x="300" y="94">Agentic RAG</text>
-  <text class="pl" x="470" y="106">MCP tools</text>
-  <text class="pl" x="498" y="200">SC risks</text>
-  <text class="pl" x="20" y="130">GraphRAG in practice</text>
-  <text class="pl" x="310" y="244">AgentExecutor → LangGraph</text>
+  <circle cx="260" cy="335" r="5.5" fill="#e5534b"/>
+  <text class="pl" x="285" y="172" text-anchor="middle">Building an AI roadmap</text>
+  <text class="pl" x="130" y="96"  text-anchor="middle">Getting teams to adopt AI</text>
+  <text class="pl" x="300" y="64"  text-anchor="middle">Upskilling for GenAI</text>
+  <text class="pl" x="640" y="86"  text-anchor="middle">Agents vs. copilots</text>
+  <text class="pl" x="480" y="182" text-anchor="middle">Where agents create value</text>
+  <text class="pl" x="683" y="207" text-anchor="middle">Sales agents in practice</text>
+  <text class="pl" x="515" y="320" text-anchor="middle">Compliant AI in sales</text>
+  <text class="pl" x="110" y="214" text-anchor="middle">Measuring AI ROI</text>
+  <text class="pl" x="265" y="272" text-anchor="middle">Build vs. buy AI</text>
+  <text class="pl" x="262" y="357" text-anchor="middle" fill="#f0908a">ChatGPT policy template 2023</text>
 
   <!-- authors -->
-  <g fill="#2da44e">
-    <circle cx="300" cy="32" r="8"/>
-    <circle cx="525" cy="32" r="8"/>
-    <circle cx="455" cy="275" r="8"/>
-    <circle cx="275" cy="275" r="8"/>
-    <circle cx="70" cy="215" r="8"/>
+  <g fill="#53c4bd">
+    <circle cx="355" cy="95"  r="4"/>
+    <circle cx="575" cy="200" r="4"/>
+    <circle cx="470" cy="380" r="4"/>
+    <circle cx="150" cy="375" r="4"/>
   </g>
-  <text class="al" x="314" y="36">Anna</text>
-  <text class="al" x="539" y="36">Ben</text>
-  <text class="al" x="469" y="279">Clara</text>
-  <text class="al" x="289" y="279">David</text>
-  <text class="al" x="40" y="236">Eva</text>
+  <text class="al" x="366" y="99">Anna</text>
+  <text class="al" x="575" y="218" text-anchor="middle">Ben</text>
+  <text class="al" x="481" y="384">Clara</text>
+  <text class="al" x="161" y="379">David</text>
 
   <!-- legend -->
-  <g transform="translate(20 312)">
-    <circle cx="8" cy="0" r="7" fill="#7C3AED"/><text class="lg" x="22" y="4">Topic (ontology)</text>
-    <circle cx="150" cy="0" r="6" fill="#0A66C2"/><text class="lg" x="163" y="4">Post</text>
-    <circle cx="215" cy="0" r="6" fill="#e5534b"/><text class="lg" x="228" y="4">Post, outdated</text>
-    <circle cx="335" cy="0" r="5" fill="#2da44e"/><text class="lg" x="347" y="4">Author</text>
-    <line x1="400" y1="0" x2="430" y2="0" class="ep"/><text class="lg" x="438" y="4">Parent topic</text>
-    <text class="lg" x="720" y="4" text-anchor="end">Schema · dummy data</text>
+  <line x1="1" y1="398" x2="759" y2="398" stroke="#2e2e2e"/>
+  <g transform="translate(20 415)">
+    <circle cx="6" cy="-4" r="6" fill="#a882ff"/><text class="lg" x="18" y="0">Topic</text>
+    <circle cx="76" cy="-4" r="5" fill="#b3b3b3"/><text class="lg" x="87" y="0">Saved post</text>
+    <circle cx="178" cy="-4" r="5" fill="#e5534b"/><text class="lg" x="189" y="0">Outdated post</text>
+    <circle cx="290" cy="-4" r="4" fill="#53c4bd"/><text class="lg" x="300" y="0">Author</text>
+    <text class="lg" x="720" y="0" text-anchor="end">Example data</text>
   </g>
 </svg>
