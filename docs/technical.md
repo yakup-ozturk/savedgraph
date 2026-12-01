@@ -12,6 +12,7 @@ python start.py --rounds all             # until the time range is complete (Ctr
 python start.py --source urls            # links from data/manual_urls.txt instead of the API
 python start.py --source demo            # sample data, no LinkedIn and no Claude needed
 python start.py --status                 # only show progress
+python start.py --check                  # is the LinkedIn API ready (token valid, data processed)?
 ```
 
 Single steps: `python -X utf8 -m li_insights prepare | analyze | publish | status`.

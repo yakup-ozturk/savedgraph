@@ -39,6 +39,20 @@ def snapshot_rows(domain: str, get: Callable[[str], dict] = dma_get) -> list[dic
     return rows
 
 
+def domain_status(domain: str = "ACTOR_SAVE_ITEM", get: Callable[[str], dict] = dma_get) -> str:
+    """Queries only page 0 – enough to tell 'ready' apart from 'not processed yet'."""
+    try:
+        data = get(f"memberSnapshotData?q=criteria&domain={domain}&start=0")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return "⏳ not available yet – LinkedIn is still processing your data, try again later"
+        if e.code == 401:
+            return "❌ access token missing, invalid or expired – generate a new one (see docs/linkedin-api.md)"
+        return f"❌ HTTP {e.code}"
+    n = sum(len(el.get("snapshotData", [])) for el in data.get("elements", []))
+    return f"✅ ready – {n} saved posts on the first page"
+
+
 def _pick(row: dict, known: str, *needles: str) -> str:
     """Known field name (as of 2026-11), otherwise a tolerant substring match in case LinkedIn renames fields."""
     if row.get(known):

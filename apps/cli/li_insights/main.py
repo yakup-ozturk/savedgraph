@@ -8,6 +8,7 @@
   li-insights pending                           posts waiting for analysis
   li-insights status --range 3m                 progress within the time range
   li-insights demo --vault <dir>                complete run with dummy data + dummy analyses
+  li-insights check                             is the LinkedIn API ready (token valid, data processed)?
 """
 import argparse
 import json
@@ -24,6 +25,7 @@ from li_insights.analyze import analyze
 from li_media import download_images
 from li_obsidian import init_vault, write_post
 from li_source import SOURCES, get_source
+from li_source.dma import domain_status
 from li_store import Store
 
 log = logging.getLogger("li-insights")
@@ -113,7 +115,7 @@ def demo(vault: Path) -> None:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["run", "prepare", "analyze", "publish", "pending", "status", "demo"])
+    ap.add_argument("cmd", choices=["run", "prepare", "analyze", "publish", "pending", "status", "demo", "check"])
     ap.add_argument("--source", choices=SOURCES, default="dma")
     ap.add_argument("--range", default="3m", help="e.g. 3m, 90d, 2026-08-01..2026-11-15")
     ap.add_argument("--fetcher", choices=FETCHERS, default="public")
@@ -126,6 +128,8 @@ def main() -> None:
 
     if args.cmd == "demo":
         return demo(vault)
+    if args.cmd == "check":
+        return print(f"LinkedIn API (saved posts): {domain_status()}")
     store = Store()
     if args.cmd == "run":
         batch = 0

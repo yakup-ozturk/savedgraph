@@ -1,11 +1,11 @@
-"""SQLite status per post: new -> fetched -> analyzed -> written (or failed). Prevents duplicate processing."""
+"""SQLite status per post: new -> fetched -> written (or failed). Prevents duplicate processing."""
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
 from li_core import SavedItem, config
 
-STATUSES = ("new", "fetched", "analyzed", "written", "failed")
+STATUSES = ("new", "fetched", "written", "failed")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS posts (

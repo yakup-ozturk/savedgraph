@@ -22,10 +22,10 @@ Open the [OAuth Token Generator](https://www.linkedin.com/developers/tools/oauth
 After your first consent LinkedIn processes your historical data. Until then the API answers with `404 No data found`. Check the status with:
 
 ```bash
-python -X utf8 scripts/probe_dma.py
+python start.py --check
 ```
 
-Once `ACTOR_SAVE_ITEM ✅ ready` shows up, you are good to go.
+Once `✅ ready` shows up, you are good to go.
 
 ---
 
@@ -50,7 +50,6 @@ The app has **no rights of its own** on LinkedIn data. It acts exclusively **on 
 | Headers | `Authorization: Bearer <token>`, `LinkedIn-Version: 202312` (other versions return `426`) |
 | Response row | `{"savedItem": "<post URL>", "CreatedTime": "2026-11-15 14:01:54"}` |
 | Paging | `start` = page index; `404 No data found` = end of pages |
-| Changelog | `memberChangeLogs` keeps events for **28 days** only (`scripts/fetch_changelog.py`) |
 
 ### Why the public post view as well?
 
@@ -66,5 +65,4 @@ The publication date is computed from the activity ID: the upper 41 bits of a Li
 
 - [Member Data Portability (Member)](https://learn.microsoft.com/en-us/linkedin/dma/member-data-portability/member-data-portability-member)
 - [Member Snapshot API](https://learn.microsoft.com/en-us/linkedin/dma/member-data-portability/shared/member-snapshot-api)
-- [Member Changelog API](https://learn.microsoft.com/en-us/linkedin/dma/member-data-portability/shared/member-changelog-api)
 - [LinkedIn Help: Member portability APIs](https://www.linkedin.com/help/linkedin/answer/a6214075)

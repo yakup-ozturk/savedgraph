@@ -45,3 +45,9 @@ def test_dma_paginates_and_dedupes():
 
 def test_dma_not_processed_yet_returns_empty():
     assert DmaSource(_fake_api([])).fetch_saved(ALL) == []
+
+
+def test_domain_status():
+    from li_source.dma import domain_status
+    assert domain_status(get=_fake_api([[{"savedItem": "u1"}, {"savedItem": "u2"}]])).startswith("✅ ready – 2")
+    assert domain_status(get=_fake_api([])).startswith("⏳")

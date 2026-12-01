@@ -7,6 +7,7 @@
   python start.py --source urls                   links from data/manual_urls.txt
   python start.py --source demo                   dummy data in demo/LinkedinDemo (no LinkedIn, no Claude)
   python start.py --status                        only show progress
+  python start.py --check                         is the LinkedIn API ready (token valid, data processed)?
 
 Each round: fetch list → load content + images → Claude analyzes → notes in Obsidian.
 Finished posts are skipped; every round goes further into the past.
@@ -45,9 +46,12 @@ def main() -> None:
     ap.add_argument("--rounds", default=s.get("default_rounds", "1"),
                     help="rounds in a row, or 'all' = until the time range is complete (default: %(default)s)")
     ap.add_argument("--status", action="store_true", help="only show progress, process nothing")
+    ap.add_argument("--check", action="store_true", help="check whether the LinkedIn API is ready")
     args = ap.parse_args()
 
-    if args.source == "demo":
+    if args.check:
+        cmd = ["check"]
+    elif args.source == "demo":
         cmd = ["demo", "--vault", str(ROOT / "demo" / "LinkedinDemo")]
     else:
         source = "dma" if args.source == "linkedin" else "manual"

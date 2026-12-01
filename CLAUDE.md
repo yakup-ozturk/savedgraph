@@ -5,7 +5,7 @@ Saved LinkedIn posts → analysis (Claude Code) → linked notes in an Obsidian 
 ## Environment
 - Python ≥ 3.11 in `.venv/` (all packages installed in editable mode via `pip install -r requirements.txt`). Always use `-X utf8`.
 - `$PY` = `.venv/Scripts/python.exe` (Windows) or `.venv/bin/python`.
-- Secrets in `.env` (`LI_ACCESS_TOKEN`, `LI_CLIENT_ID`, `VAULT_PATH`) – never print or commit them. Template: `.env.example`.
+- Secrets in `.env` (`LI_ACCESS_TOKEN`, `VAULT_PATH`) – never print or commit them. Template: `.env.example`.
 - `data/` (gitignored): `posts/` content cache, `analysis/` analyses, `state.sqlite` status, `manual_urls.txt`.
 - Optional `config/profile.md` (gitignored): personal context for the analysis.
 
@@ -28,15 +28,13 @@ Claude Code does the analysis via skills (`.claude/skills/`): **linkedin-sync** 
 ## Commands
 - Tests: `$PY -X utf8 -m pytest packages -q`
 - Demo: `$PY -X utf8 start.py --source demo`
-- API status: `$PY -X utf8 scripts/probe_dma.py`
+- API status: `$PY -X utf8 start.py --check`
 
 ## LinkedIn DMA API (verified)
 - Only the header `LinkedIn-Version: 202312` works (others → 426).
 - Saved posts = domain `ACTOR_SAVE_ITEM`, rows `{"savedItem": "<url>", "CreatedTime": "YYYY-MM-DD HH:MM:SS"}` (URL + date only, no content).
 - 404 "No data found" = end of pages or domain not processed yet.
-- The changelog (`fetch_changelog.py`) keeps events for 28 days only.
 
 ## Conventions
 - Keep runs small (`--limit 10`), no long blocking commands.
-- `scripts/` holds the first API probing scripts; new logic belongs in the packages.
 - All code, comments, docs and vault output are in English.
