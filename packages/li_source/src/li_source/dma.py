@@ -33,6 +33,9 @@ def snapshot_rows(domain: str, get: Callable[[str], dict] = dma_get) -> list[dic
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 break
+            if e.code == 401:
+                raise SystemExit("LinkedIn API: access token missing, invalid or expired (HTTP 401) – "
+                                 "generate a new one and put it into .env, see docs/linkedin-api.md") from None
             raise
         for el in data.get("elements", []):
             rows.extend(el.get("snapshotData", []))

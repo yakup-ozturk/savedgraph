@@ -47,6 +47,16 @@ def test_dma_not_processed_yet_returns_empty():
     assert DmaSource(_fake_api([])).fetch_saved(ALL) == []
 
 
+def test_expired_token_gives_clear_message():
+    import pytest
+
+    def unauthorized(path):
+        raise urllib.error.HTTPError(path, 401, "Unauthorized", {}, io.BytesIO())
+
+    with pytest.raises(SystemExit, match="HTTP 401"):
+        DmaSource(unauthorized).fetch_saved(ALL)
+
+
 def test_domain_status():
     from li_source.dma import domain_status
     assert domain_status(get=_fake_api([[{"savedItem": "u1"}, {"savedItem": "u2"}]])).startswith("✅ ready – 2")
