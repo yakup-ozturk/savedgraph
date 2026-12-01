@@ -1,111 +1,93 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo-light.svg" alt="savedgraph" width="460">
+    <img src="assets/logo-light.svg" alt="savedgraph" width="440">
   </picture>
 </p>
 
-<h3 align="center">Gespeicherte LinkedIn-Posts → KI-Analyse → Wissensgraph in Obsidian</h3>
+<h3 align="center">Aus gespeicherten LinkedIn-Posts wird ein persönliches Wissensnetz</h3>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/LinkedIn-DMA%20API-0A66C2" alt="LinkedIn DMA API">
-  <img src="https://img.shields.io/badge/Analyse-Claude%20Code-D97757?logo=anthropic&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/Output-Obsidian-7C3AED?logo=obsidian&logoColor=white" alt="Obsidian">
-  <img src="https://img.shields.io/badge/Tests-36%20passed-2da44e?logo=pytest&logoColor=white" alt="Tests">
+  <img src="https://img.shields.io/badge/Obsidian-Wissensgraph-7C3AED?logo=obsidian&logoColor=white" alt="Obsidian">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT"></a>
 </p>
 
+<br>
+
+<table align="center">
+  <tr>
+    <td align="center" width="170"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" width="64" alt="LinkedIn"></td>
+    <td align="center">➜</td>
+    <td align="center" width="170"><img src="https://cdn.simpleicons.org/claude/D97757" width="64" alt="Claude"></td>
+    <td align="center">➜</td>
+    <td align="center" width="170"><img src="https://cdn.simpleicons.org/obsidian/7C3AED" width="64" alt="Obsidian"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>LinkedIn</b><br><sub>deine gespeicherten Posts</sub></td>
+    <td></td>
+    <td align="center"><b>KI</b><br><sub>liest, fasst zusammen, bewertet</sub></td>
+    <td></td>
+    <td align="center"><b>Obsidian</b><br><sub>dein vernetztes Wissen</sub></td>
+  </tr>
+</table>
+
+<br>
+
+## Problem
+
+Wer auf LinkedIn Beiträge „speichert“, findet sie kaum wieder: Es gibt **keine Suche**, **keine Ordner** und **keinen Export**. Dazu ist manches nach Monaten **schon veraltet**.
+
+## Lösung
+
+`savedgraph` holt alle gespeicherten Posts automatisch ab. Eine KI liest jeden Post, fasst ihn zusammen und ordnet ihn Themen zu. Das Ergebnis landet als vernetzte Notizen in Obsidian.
+
+## Nutzen
+
+| | |
+|---|---|
+| 🔎 **Wiederfinden** | Volltextsuche über alle gespeicherten Posts |
+| 🧭 **Überblick** | Posts sind nach Themen, Autoren und Zeit geordnet |
+| ⏱️ **Zeit sparen** | Kernaussage und Learnings stehen auf einen Blick |
+| 🚦 **Aktuell bleiben** | Ampel 🟢 🟡 🔴 zeigt, ob ein Ansatz noch Stand der Technik ist |
+
+<p align="center"><img src="assets/knowledge-graph.svg" alt="Wissensnetz in Obsidian" width="85%"></p>
+
+## So startest du es
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="22" align="left" alt="Python">&nbsp;**Einmalig installieren**
+
 ```bash
-pip install -r requirements.txt && python start.py --quelle demo
+git clone https://github.com/<dein-account>/savedgraph.git
+cd savedgraph
+pip install -r requirements.txt
 ```
 
----
+▶️ **Ausprobieren mit Beispieldaten** (ohne LinkedIn, ohne KI)
 
-## Warum?
+```bash
+python start.py --quelle demo
+```
 
-Gespeicherte Posts auf LinkedIn sind schwer wiederzufinden: Es gibt **keine Suche, keine Tags und keinen Export**, sie stehen **unverbunden** nebeneinander, und manches darin ist **längst veraltet**.
-`savedgraph` macht daraus einen durchsuchbaren, verlinkten und auf Aktualität geprüften Wissensgraphen.
+🚀 **Mit deinen eigenen LinkedIn-Posts**: einmalig den LinkedIn-Zugang in `.env` eintragen ([Anleitung](docs/linkedin-api.md)), dann:
 
-## So funktioniert's
+```bash
+python start.py
+```
 
-<p align="center"><img src="assets/pipeline.svg" alt="Pipeline" width="100%"></p>
+Den Ordner `demo/LinkedinDemo` bzw. deinen Vault dann in Obsidian öffnen. Fertig.
 
-## Ergebnis
-
-<p align="center"><img src="assets/knowledge-graph.svg" alt="Wissensgraph in Obsidian" width="85%"></p>
-
-Jeder Post wird zu einer Notiz mit **Zusammenfassung, Bildbeschreibung, Kernaussage, Learnings als Checkliste, Themen und Aktualitätsstatus** (🟢 aktuell · 🟡 teilweise veraltet · 🔴 veraltet + Nachfolger + Quellen). Mehr dazu in [docs/obsidian.md](docs/obsidian.md).
-
-## Voraussetzungen
+## Was du brauchst
 
 | | | |
-|---|---|---|
-| ![](https://img.shields.io/badge/-Python%203.11%2B-3776AB?logo=python&logoColor=white) | Pipeline (`pyyaml`, `mcp`, `pytest`) | Pflicht |
-| ![](https://img.shields.io/badge/-Claude%20Code-D97757?logo=anthropic&logoColor=white) | Analyse über `claude -p` · `npm i -g @anthropic-ai/claude-code` (Node.js ≥ 18) + Claude-Abo | Pflicht* |
-| ![](https://img.shields.io/badge/-LinkedIn%20DMA%20API-0A66C2) | Konto in **EU/EWR/CH** + Developer-App + Token → [Anleitung](docs/linkedin-api.md) | Pflicht* |
-| ![](https://img.shields.io/badge/-Obsidian%20%2B%20Dataview-7C3AED?logo=obsidian&logoColor=white) | Ansehen des Vaults → [Einrichtung](docs/obsidian.md) | empfohlen |
+|:-:|---|---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="28"> | **Python 3.11+** | zum Starten |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" width="28"> | **LinkedIn-Konto in EU/EWR/CH** + API-Freischaltung | [Anleitung](docs/linkedin-api.md) |
+| <img src="https://cdn.simpleicons.org/claude/D97757" width="28"> | **Claude Code** mit Claude-Abo | für die KI-Analyse |
+| <img src="https://cdn.simpleicons.org/obsidian/7C3AED" width="28"> | **Obsidian** (kostenlos) | [Einrichtung](docs/obsidian.md) |
 
-<sub>* nicht nötig für `--quelle demo`; ohne API funktioniert `--quelle urls` mit Links aus `data/manual_urls.txt`.</sub>
+## Mehr Details
 
-## LinkedIn-API in 4 Schritten
+📘 [LinkedIn-API & Datenzugriff](docs/linkedin-api.md) · 🗂️ [Obsidian einrichten](docs/obsidian.md) · ⚙️ [Technik, Befehle & Datenschutz](docs/technik.md)
 
-1. [App anlegen](https://www.linkedin.com/developers/apps) mit der Page **„Member Data Portability (Member) Default Company“**
-2. Produkt **Member Data Portability API (Member)** anfordern
-3. Im [Token Generator](https://www.linkedin.com/developers/tools/oauth/token-generator) Scope **`r_dma_portability_self_serve`** wählen → Token in `.env`
-4. `python -X utf8 scripts/probe_dma.py`, bis `ACTOR_SAVE_ITEM ✅ bereit` erscheint
-
-<p align="center"><img src="assets/obo-flow.svg" alt="On-behalf-of-Ablauf" width="80%"></p>
-
-Die App greift **on behalf of** auf dein Konto zu: nur lesend, nur deine eigenen Daten, jederzeit widerrufbar. Details zu OBO, zu den API-Eigenheiten und dazu, warum der Inhalt aus der öffentlichen Ansicht kommt, stehen in [docs/linkedin-api.md](docs/linkedin-api.md).
-
-## Installation
-
-```bash
-git clone https://github.com/<dein-account>/savedgraph.git && cd savedgraph
-python -m venv .venv && .venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env                                 # LI_ACCESS_TOKEN + VAULT_PATH eintragen
-```
-
-## Nutzung
-
-```bash
-python start.py                          # letzte 3 Monate (config/settings.yaml)
-python start.py --zeitraum 1m --runden 3 # letzter Monat, 3 × 10 Posts
-python start.py --runden alle            # bis der Zeitraum komplett ist
-python start.py --status                 # nur Fortschritt
-```
-
-Oder interaktiv in Claude Code: *„Synchronisiere meine gespeicherten LinkedIn-Posts der letzten 2 Monate.“* Das Repo bringt dafür die Skills (`.claude/skills/`) und einen MCP-Server (`.mcp.json`) mit.
-
-<details>
-<summary><b>Architektur</b></summary>
-
-| Paket | Aufgabe |
-|---|---|
-| `li_core` | Modelle, Activity-ID → Datum, Zeiträume, Config |
-| `li_source` | Liste gespeicherter Posts: `dma` · `manual` · `dummy` |
-| `li_content` | Text, Autor und Bilder aus der öffentlichen Ansicht (mit Cache) |
-| `li_media` | Bilder → `<Vault>/Assets/linkedin` |
-| `li_store` | SQLite-Status `new → fetched → written` |
-| `li_obsidian` | Post-, Autoren- und Themennotizen, Dashboard, Ontologie |
-| `li_mcp` | MCP-Server: `li_list_saved`, `li_get_post`, `li_download_media` |
-| `apps/cli` | `li_insights`: `run` · `prepare` · `analyze` · `publish` · `status` · `demo` |
-
-Jedes Paket ist einzeln lauffähig (`python -m <paket>`) und hat eigene Tests: `python -X utf8 -m pytest packages -q`
-</details>
-
-<details>
-<summary><b>Datenschutz & Hinweise</b></summary>
-
-- Liest nur die gespeicherten Posts **deines** Kontos.
-- Gespeicherte Posts sind Inhalte Dritter (personenbezogen, urheberrechtlich geschützt). `data/` und der Vault sind gitignored. **Veröffentliche deinen Vault nicht.**
-- `.env` mit dem Token ist gitignored.
-- Die Inhalte kommen aus der öffentlichen Ansicht, mit Pausen und Limits und ohne Login. Das kann trotzdem die [LinkedIn-Nutzungsbedingungen](https://www.linkedin.com/legal/user-agreement) berühren. Nutzung nur privat und auf eigene Verantwortung.
-- Steht in keiner Verbindung zu LinkedIn, Microsoft oder Anthropic.
-</details>
-
-## Lizenz
-
-[MIT](LICENSE)
+<sub>Privates Open-Source-Projekt · steht in keiner Verbindung zu LinkedIn, Anthropic oder Obsidian · [MIT-Lizenz](LICENSE)</sub>
