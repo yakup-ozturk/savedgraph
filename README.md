@@ -60,8 +60,11 @@ Posts you "save" on LinkedIn are hard to find again: there is **no search**, **n
 ```bash
 git clone https://github.com/yakup-ozturk/savedgraph.git
 cd savedgraph
-pip install -r requirements.txt
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt    # macOS/Linux: .venv/bin/python -m pip …
 ```
+
+`start.py` automatically uses this `.venv` – no need to activate it.
 
 ▶️ **Try it with sample data** (no LinkedIn, no AI needed)
 
