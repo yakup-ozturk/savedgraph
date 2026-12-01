@@ -17,7 +17,7 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="170"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" width="64" alt="LinkedIn"></td>
+    <td align="center" width="170"><img src="assets/saved-posts.svg" width="64" alt="Saved posts"></td>
     <td align="center">➜</td>
     <td align="center" width="170"><img src="https://cdn.simpleicons.org/claude/D97757" width="64" alt="Claude"></td>
     <td align="center">➜</td>
@@ -97,7 +97,7 @@ Ranges: `10d` days · `2w` weeks · `3m` months · `1y` years · `2026-11-01..20
 | | | |
 |:-:|---|---|
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="28"> | **Python 3.11+** | to run it |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" width="28"> | **LinkedIn account in the EU/EEA/CH** + API access | [guide](docs/linkedin-api.md) |
+| <img src="assets/saved-posts.svg" width="28" alt="Saved posts"> | **LinkedIn account in the EU/EEA/CH** + API access | [guide](docs/linkedin-api.md) |
 | <img src="https://cdn.simpleicons.org/claude/D97757" width="28"> | **Claude Code** with a Claude subscription | for the AI analysis |
 | <img src="https://cdn.simpleicons.org/obsidian/7C3AED" width="28"> | **Obsidian** (free) | [setup](docs/obsidian.md) |
 
