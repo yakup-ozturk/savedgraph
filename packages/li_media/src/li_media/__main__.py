@@ -1,4 +1,4 @@
-"""python -m li_media <activity_id> [--out DIR]   – lädt die Bilder eines gecachten Posts (data/posts/<id>.json)."""
+"""python -m li_media <activity_id> [--out DIR]   – downloads the images of a cached post (data/posts/<id>.json)."""
 import argparse
 import logging
 from pathlib import Path
@@ -12,11 +12,11 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser()
     ap.add_argument("activity_id")
-    ap.add_argument("--out", type=Path, default=None, help="Standard: <Vault>/Assets/linkedin")
+    ap.add_argument("--out", type=Path, default=None, help="default: <vault>/Assets/linkedin")
     args = ap.parse_args()
     post = load_cached(args.activity_id)
     if not post:
-        raise SystemExit(f"Kein gecachter Post {args.activity_id} – erst li_content ausführen")
+        raise SystemExit(f"No cached post {args.activity_id} – run li_content first")
     out = args.out or config.vault_dir() / "Assets" / "linkedin"
     for path in download_images(post, out):
         print(path)

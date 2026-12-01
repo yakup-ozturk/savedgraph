@@ -1,80 +1,80 @@
 [
   {
     "activity_id": "7522945597440000000",
-    "title": "Agentic RAG als neues Standardmuster",
-    "summary": "Anna beschreibt, wie ein Agent mehrstufig sucht, Quellen prüft und nachfragt, statt einmalig zu retrieven.",
-    "image_summary": "Diagramm (Dummy): blaue Fläche als Platzhalter für ein Architekturbild.",
-    "key_message": "Mehrstufiges, agentisches Retrieval verbessert die Antwortqualität deutlich.",
+    "title": "Agentic RAG as the new default pattern",
+    "summary": "Anna describes how an agent searches in several steps, checks sources and asks follow-up questions instead of retrieving once.",
+    "image_summary": "Diagram (dummy): a blue area as a placeholder for an architecture image.",
+    "key_message": "Multi-step, agentic retrieval clearly improves answer quality.",
     "learnings": [
-      "Retrieval als Plan mit mehreren Schritten denken",
-      "Quellenprüfung als eigenen Schritt einbauen"
+      "Think of retrieval as a plan with several steps",
+      "Add source verification as a separate step"
     ],
     "topics": [
       "RAG",
-      "KI-Agenten"
+      "AI Agents"
     ],
-    "currency_status": "aktuell",
-    "currency_note": "Entspricht dem aktuellen Stand.",
+    "currency_status": "current",
+    "currency_note": "Reflects the current state of the art.",
     "successor": "",
     "sources": [
-      "https://example.com/dummy-quelle"
+      "https://example.com/dummy-source"
     ]
   },
   {
     "activity_id": "7516060227993600001",
-    "title": "MCP: wenige klare Tools statt vieler generischer",
-    "summary": "Ben berichtet von der Anbindung interner Tools an Claude über MCP.",
-    "image_summary": "Grüne Fläche (Dummy).",
-    "key_message": "Toolschnitt entscheidet über die Qualität von Agenten.",
+    "title": "MCP few clear tools instead of many generic ones",
+    "summary": "Ben reports on connecting internal tools to Claude via MCP.",
+    "image_summary": "Green area (dummy).",
+    "key_message": "Tool design determines the quality of agents.",
     "learnings": [
-      "Tools eng und eindeutig schneiden",
-      "Lieber 3 gute als 30 generische Tools"
+      "Scope tools narrowly and unambiguously",
+      "Prefer 3 good tools over 30 generic ones"
     ],
     "topics": [
       "MCP",
-      "KI-Agenten"
+      "AI Agents"
     ],
-    "currency_status": "aktuell",
+    "currency_status": "current",
     "currency_note": "",
     "successor": "",
     "sources": []
   },
   {
     "activity_id": "7509174858547200002",
-    "title": "KI-Agenten für Supply-Chain-Risiken",
-    "summary": "Clara zeigt, wie Agenten Lieferantendaten mit Nachrichten abgleichen.",
-    "image_summary": "Gelbe Fläche (Dummy).",
-    "key_message": "Agenten können Lieferkettenrisiken früher sichtbar machen.",
+    "title": "AI agents for supply chain risks",
+    "summary": "Clara shows how agents match supplier data against news.",
+    "image_summary": "Yellow area (dummy).",
+    "key_message": "Agents can surface supply chain risks earlier.",
     "learnings": [
-      "Externe Signale (News) mit Stammdaten verknüpfen"
+      "Link external signals (news) with master data"
     ],
     "topics": [
       "Supply Chain",
-      "KI-Agenten"
+      "AI Agents"
     ],
-    "currency_status": "aktuell",
+    "currency_status": "current",
     "currency_note": "",
     "successor": "",
     "sources": []
   },
   {
     "activity_id": "7499027998310400003",
-    "title": "LangChain AgentExecutor Tutorial",
-    "summary": "David erklärt Agenten mit AgentExecutor und ReAct-Prompts.",
-    "image_summary": "Rote Fläche (Dummy).",
-    "key_message": "Klassischer ReAct-Agent mit LangChain.",
+    "title": "LangChain AgentExecutor tutorial",
+    "summary": "David explains agents with AgentExecutor and ReAct prompts.",
+    "image_summary": "Red area (dummy).",
+    "key_message": "Classic ReAct agent with LangChain.",
     "learnings": [
-      "ReAct-Grundprinzip verstehen"
+      "Understand the ReAct principle"
     ],
     "topics": [
-      "KI-Agenten",
+      "AI Agents",
       "LangChain"
     ],
-    "currency_status": "veraltet",
-    "currency_note": "Dummy-Beispiel für einen veralteten Ansatz.",
+    "currency_status": "outdated",
+    "currency_note": "Dummy example of an outdated approach.",
     "successor": "LangGraph",
     "sources": [
-      "https://example.com/dummy-quelle"
+      "https://example.com/dummy-source"
     ]
   }
 ]

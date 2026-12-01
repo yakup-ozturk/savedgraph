@@ -15,16 +15,16 @@ def test_explicit_range_and_contains():
     r = parse_range("2026-08-01..2026-09-30")
     assert r.contains("2026-08-15T10:00:00+00:00")
     assert not r.contains("2026-10-01")
-    assert r.contains("")  # fehlendes Datum wird nicht verworfen
+    assert r.contains("")  # a missing date is not dropped
 
 
 def test_invalid_range():
     with pytest.raises(ValueError):
-        parse_range("letzte Woche")
+        parse_range("last week")
 
 
 @pytest.mark.parametrize("url", [
-    "https://www.linkedin.com/posts/max-muster_rag-activity-7371234567890123456-AbCd",
+    "https://www.linkedin.com/posts/john-doe_rag-activity-7371234567890123456-AbCd",
     "https://www.linkedin.com/feed/update/urn:li:activity:7371234567890123456/",
 ])
 def test_activity_id(url):
@@ -38,5 +38,5 @@ def test_posted_at_roundtrip():
 
 def test_model_roundtrip_ignores_unknown_keys():
     post = Post(activity_id="1", url="u", images=["a.jpg"])
-    assert from_dict(Post, {**to_dict(post), "neu": 1}) == post
-    assert from_dict(Analysis, {"activity_id": "1", "title": "t", "summary": "s"}).currency_status == "unklar"
+    assert from_dict(Post, {**to_dict(post), "new": 1}) == post
+    assert from_dict(Analysis, {"activity_id": "1", "title": "t", "summary": "s"}).currency_status == "unclear"

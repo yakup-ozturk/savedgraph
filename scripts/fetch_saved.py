@@ -1,6 +1,6 @@
-"""Holt gespeicherte Posts (Domain ACTOR_SAVE_ITEM) und schreibt sie dedupliziert nach data/saved_items.json.
+"""Fetches saved posts (domain ACTOR_SAVE_ITEM) and writes them deduplicated to data/saved_items.json.
 
-Aufruf: python scripts/fetch_saved.py
+Usage: python scripts/fetch_saved.py
 """
 import urllib.error
 
@@ -11,7 +11,7 @@ MAX_PAGES = 200
 
 
 def pick(row: dict, *needles: str) -> str:
-    """Erstes Feld, dessen Name einen der Begriffe enthält (Feldnamen der Domain sind nicht dokumentiert)."""
+    """First field whose name contains one of the terms (the domain's field names are not documented)."""
     for key, value in row.items():
         if any(n in key.lower() for n in needles) and value:
             return str(value)
@@ -24,7 +24,7 @@ def fetch_all() -> list[dict]:
         try:
             data = dma_get(f"memberSnapshotData?q=criteria&domain=ACTOR_SAVE_ITEM&start={start}")
         except urllib.error.HTTPError as e:
-            if e.code == 404:  # Seitenende bzw. Domain noch nicht verarbeitet
+            if e.code == 404:  # end of pages or domain not processed yet
                 break
             raise
         for el in data.get("elements", []):
@@ -35,7 +35,7 @@ def fetch_all() -> list[dict]:
 def main() -> None:
     rows = fetch_all()
     if not rows:
-        log.info("ACTOR_SAVE_ITEM: noch nicht verarbeitet (No data found) – später erneut versuchen")
+        log.info("ACTOR_SAVE_ITEM: not processed yet (No data found) – try again later")
         return
     existing = {i["url"]: i for i in read_json(OUT, [])}
     new = 0
@@ -46,7 +46,7 @@ def main() -> None:
         existing[url] = {"url": url, "saved_at": pick(row, "date", "time"), "raw": row}
         new += 1
     write_json(OUT, list(existing.values()))
-    log.info("%d Einträge von der API, %d neu, %d gesamt -> %s", len(rows), new, len(existing), OUT)
+    log.info("%d entries from the API, %d new, %d total -> %s", len(rows), new, len(existing), OUT)
 
 
 if __name__ == "__main__":

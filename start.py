@@ -1,15 +1,15 @@
-"""LinkedIn → Obsidian: ein Befehl für alles. Standardwerte stehen in config/settings.yaml.
+"""LinkedIn → Obsidian: one command for everything. Defaults live in config/settings.yaml.
 
-  python start.py                                   alles mit den Werten aus config/settings.yaml
-  python start.py --zeitraum 1m --runden 3          letzter Monat, 3 Runden (bis zu 30 Posts)
-  python start.py --runden alle                     so lange, bis der ganze Zeitraum fertig ist (Strg+C bricht ab)
-  python start.py --zeitraum 2026-08-01..2026-09-30 fester Zeitraum
-  python start.py --quelle urls                     Links aus data/manual_urls.txt
-  python start.py --quelle demo                     Dummy-Daten in demo/LinkedinDemo (ohne LinkedIn, ohne Claude)
-  python start.py --status                          nur Fortschritt anzeigen
+  python start.py                                 everything with the values from config/settings.yaml
+  python start.py --range 1m --rounds 3           last month, 3 rounds (up to 30 posts)
+  python start.py --rounds all                    until the whole time range is done (Ctrl+C aborts)
+  python start.py --range 2026-08-01..2026-09-30  fixed time range
+  python start.py --source urls                   links from data/manual_urls.txt
+  python start.py --source demo                   dummy data in demo/LinkedinDemo (no LinkedIn, no Claude)
+  python start.py --status                        only show progress
 
-Ablauf je Runde: Liste holen → Inhalte + Bilder laden → Claude analysiert → Notizen in Obsidian.
-Bereits fertige Posts werden übersprungen; jede Runde geht weiter in die Vergangenheit.
+Each round: fetch list → load content + images → Claude analyzes → notes in Obsidian.
+Finished posts are skipped; every round goes further into the past.
 """
 import argparse
 import os
@@ -23,7 +23,7 @@ VENV_PYTHON = next((p for p in (ROOT / ".venv" / "Scripts" / "python.exe", ROOT 
 
 
 def load_settings() -> dict:
-    """Einfache key: value-Zeilen aus config/settings.yaml (ohne PyYAML, damit start.py mit jedem Python läuft)."""
+    """Simple key: value lines from config/settings.yaml (without PyYAML, so start.py runs with any Python)."""
     path = ROOT / "config" / "settings.yaml"
     settings = {}
     for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
@@ -34,31 +34,30 @@ def load_settings() -> dict:
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")  # Windows-Konsole: Umlaute und Pfeile in --help
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows console: arrows in --help
     s = load_settings()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--quelle", choices=["linkedin", "urls", "demo"], default=s.get("default_source", "linkedin"),
-                    help="linkedin = API, urls = data/manual_urls.txt, demo = Dummy-Daten (Standard: %(default)s)")
-    ap.add_argument("--zeitraum", default=s.get("default_range", "3m"),
-                    help="z. B. 1m, 3m, 6m, 1y, 90d oder 2026-08-01..2026-09-30 (Standard: %(default)s)")
-    ap.add_argument("--anzahl", type=int, default=int(s.get("limit_per_run", 10)), help="Posts pro Runde (Standard: %(default)s)")
-    ap.add_argument("--runden", default=s.get("default_rounds", "1"),
-                    help="Runden nacheinander oder 'alle' = bis der Zeitraum komplett ist (Standard: %(default)s)")
-    ap.add_argument("--status", action="store_true", help="nur Fortschritt anzeigen, nichts verarbeiten")
+    ap.add_argument("--source", choices=["linkedin", "urls", "demo"], default=s.get("default_source", "linkedin"),
+                    help="linkedin = API, urls = data/manual_urls.txt, demo = dummy data (default: %(default)s)")
+    ap.add_argument("--range", default=s.get("default_range", "3m"),
+                    help="e.g. 1m, 3m, 6m, 1y, 90d or 2026-08-01..2026-09-30 (default: %(default)s)")
+    ap.add_argument("--limit", type=int, default=int(s.get("limit_per_run", 10)), help="posts per round (default: %(default)s)")
+    ap.add_argument("--rounds", default=s.get("default_rounds", "1"),
+                    help="rounds in a row, or 'all' = until the time range is complete (default: %(default)s)")
+    ap.add_argument("--status", action="store_true", help="only show progress, process nothing")
     args = ap.parse_args()
 
-    if args.quelle == "demo":
+    if args.source == "demo":
         cmd = ["demo", "--vault", str(ROOT / "demo" / "LinkedinDemo")]
     else:
-        source = "dma" if args.quelle == "linkedin" else "manual"
-        time_range = args.zeitraum if args.quelle == "linkedin" else "2000-01-01.."
+        source = "dma" if args.source == "linkedin" else "manual"
+        time_range = args.range if args.source == "linkedin" else "2000-01-01.."
         common = ["--source", source, "--range", time_range]
-        batches = "0" if str(args.runden).lower() == "alle" else str(int(args.runden))
-        cmd = ["status", *common] if args.status else ["run", *common, "--limit", str(args.anzahl), "--batches", batches]
+        batches = "0" if str(args.rounds).lower() == "all" else str(int(args.rounds))
+        cmd = ["status", *common] if args.status else ["run", *common, "--limit", str(args.limit), "--batches", batches]
 
-    python = str(VENV_PYTHON)
     env = {**os.environ, "PYTHONUTF8": "1"}
-    sys.exit(subprocess.call([python, "-X", "utf8", "-m", "li_insights", *cmd], cwd=ROOT, env=env))
+    sys.exit(subprocess.call([str(VENV_PYTHON), "-X", "utf8", "-m", "li_insights", *cmd], cwd=ROOT, env=env))
 
 
 if __name__ == "__main__":

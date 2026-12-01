@@ -1,7 +1,7 @@
 [project]
 name = "li-store"
 version = "0.1.0"
-description = "SQLite-Verarbeitungsstatus je Post"
+description = "SQLite processing status per post"
 requires-python = ">=3.11"
 dependencies = ["li-core"]
 

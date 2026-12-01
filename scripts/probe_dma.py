@@ -1,9 +1,9 @@
-"""Zeigt, welche DMA-Snapshot-Domains schon bereitstehen.
+"""Shows which DMA snapshot domains are already available.
 
-Aufruf:
-  python -X utf8 scripts/probe_dma.py              # nur die für das Projekt relevanten Domains (schnell)
-  python -X utf8 scripts/probe_dma.py --all        # alle dokumentierten Domains (~1 Min.)
-  python -X utf8 scripts/probe_dma.py INBOX SKILLS # bestimmte Domains
+Usage:
+  python -X utf8 scripts/probe_dma.py              # only the domains relevant for this project (fast)
+  python -X utf8 scripts/probe_dma.py --all        # all documented domains (~1 min)
+  python -X utf8 scripts/probe_dma.py INBOX SKILLS # specific domains
 """
 import sys
 import urllib.error
@@ -23,14 +23,14 @@ ALL = RELEVANT + [
 
 
 def status(domain: str) -> str:
-    """Nur Seite 0 abfragen – reicht, um 'bereit' von 'noch nicht verarbeitet' zu unterscheiden."""
+    """Only query page 0 – enough to tell 'ready' from 'not processed yet'."""
     try:
         data = dma_get(f"memberSnapshotData?q=criteria&domain={domain}&start=0")
     except urllib.error.HTTPError as e:
-        return "⏳ noch nicht da" if e.code == 404 else f"❌ HTTP {e.code}"
+        return "⏳ not available yet" if e.code == 404 else f"❌ HTTP {e.code}"
     n = sum(len(el.get("snapshotData", [])) for el in data.get("elements", []))
-    more = " (+ weitere Seiten)" if data.get("paging", {}).get("total", 0) > 1 else ""
-    return f"✅ bereit – {n} Einträge auf Seite 1{more}"
+    more = " (+ more pages)" if data.get("paging", {}).get("total", 0) > 1 else ""
+    return f"✅ ready – {n} entries on page 1{more}"
 
 
 def main() -> None:

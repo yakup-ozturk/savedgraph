@@ -1,4 +1,4 @@
-"""Bilder eines Posts in den Vault laden: <assets>/<activity_id>_<n>.<ext>; vorhandene Dateien werden übersprungen."""
+"""Download a post's images into the vault: <assets>/<activity_id>_<n>.<ext>; existing files are skipped."""
 import logging
 import mimetypes
 import urllib.request
@@ -20,7 +20,7 @@ def _extension(url: str, content_type: str) -> str:
 
 
 def download_images(post: Post, assets_dir: Path, rel_prefix: str = "Assets/linkedin") -> list[str]:
-    """Gibt Pfade relativ zum Vault zurück (für Obsidian-Links). Fehler bei einzelnen Bildern brechen nicht ab."""
+    """Returns paths relative to the vault (for Obsidian links). Errors on single images do not abort the run."""
     assets_dir.mkdir(parents=True, exist_ok=True)
     result = []
     for n, url in enumerate(post.images, start=1):
@@ -33,8 +33,8 @@ def download_images(post: Post, assets_dir: Path, rel_prefix: str = "Assets/link
             with urllib.request.urlopen(req, timeout=30) as r:
                 data = r.read()
                 content_type = r.headers.get("Content-Type", "") or mimetypes.guess_type(url)[0] or ""
-        except Exception as e:  # noqa: BLE001 – ein kaputtes Bild soll den Lauf nicht stoppen
-            log.warning("Bild %s von %s nicht geladen: %s", n, post.activity_id, e)
+        except Exception as e:  # noqa: BLE001 – one broken image must not stop the run
+            log.warning("Image %s of %s not downloaded: %s", n, post.activity_id, e)
             continue
         name = f"{post.activity_id}_{n}{_extension(url, content_type)}"
         (assets_dir / name).write_bytes(data)

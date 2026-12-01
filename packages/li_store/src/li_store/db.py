@@ -1,4 +1,4 @@
-"""SQLite-Status je Post: new -> fetched -> analyzed -> written. Verhindert Doppelverarbeitung."""
+"""SQLite status per post: new -> fetched -> analyzed -> written (or failed). Prevents duplicate processing."""
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,7 +33,7 @@ class Store:
         self.conn.executescript(SCHEMA)
 
     def add_saved(self, items: list[SavedItem]) -> int:
-        """Neue Posts anlegen, bekannte unverändert lassen. Gibt Anzahl neuer zurück."""
+        """Insert new posts, leave known ones untouched. Returns the number of new posts."""
         before = self.conn.total_changes
         self.conn.executemany(
             "INSERT OR IGNORE INTO posts (activity_id, url, saved_at, updated_at) VALUES (?, ?, ?, ?)",
@@ -43,7 +43,7 @@ class Store:
 
     def set_status(self, activity_id: str, status: str, note_path: str | None = None) -> None:
         if status not in STATUSES:
-            raise ValueError(f"Unbekannter Status {status!r}")
+            raise ValueError(f"Unknown status {status!r}")
         self.conn.execute("UPDATE posts SET status = ?, note_path = COALESCE(?, note_path), updated_at = ? WHERE activity_id = ?",
                           (status, note_path, _now(), activity_id))
         self.conn.commit()

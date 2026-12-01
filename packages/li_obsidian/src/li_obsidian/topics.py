@@ -1,4 +1,4 @@
-"""Leichtgewichtige Ontologie aus config/topics.yaml: Thema, Oberthema, Synonyme."""
+"""Lightweight ontology from config/topics.yaml: topic, parent topic, aliases."""
 import re
 from dataclasses import dataclass, field
 
@@ -21,7 +21,7 @@ class TopicIndex:
         return table
 
     def normalize(self, names: list[str]) -> list[str]:
-        """Synonyme auf den kanonischen Namen abbilden, Duplikate entfernen; Unbekanntes bleibt erhalten."""
+        """Map aliases to the canonical name and remove duplicates; unknown names are kept."""
         table = self._lookup()
         result = [table[n.casefold()]["name"] if n.casefold() in table else n.strip() for n in names if n.strip()]
         return list(dict.fromkeys(result))
@@ -37,13 +37,13 @@ class TopicIndex:
         return chain
 
     def tags_for(self, topics: list[str], status: str) -> list[str]:
-        """Tags einer Post-Notiz: linkedin + Themen inkl. Oberthemen + status/<status>."""
+        """Tags of a post note: linkedin + topics incl. parent topics + status/<status>."""
         names = [n for t in topics for n in [t, *self.ancestors(t)]]
         topic_tags = [tag for n in names if (tag := self.info(n).get("tag") or topic_tag(n))]
-        return list(dict.fromkeys(["linkedin", *topic_tags, f"status/{status or 'unklar'}"]))
+        return list(dict.fromkeys(["linkedin", *topic_tags, f"status/{status or 'unclear'}"]))
 
 
 def topic_tag(name: str) -> str:
-    """Obsidian-taugliches Tag: klein, Leerzeichen -> '-', nur Buchstaben/Ziffern/-/_ (Umlaute erlaubt)."""
-    slug = re.sub(r"[^\w-]+", "-", name.casefold().replace("&", "und")).strip("-_")
+    """Obsidian-compatible tag: lowercase, spaces -> '-', only letters/digits/-/_ (non-ASCII letters allowed)."""
+    slug = re.sub(r"[^\w-]+", "-", name.casefold().replace("&", "and")).strip("-_")
     return slug if re.search(r"[^\d-]", slug) else ""

@@ -6,7 +6,7 @@ from li_source.base import filter_range
 
 
 class DummySource:
-    """Liefert die Beispiel-Posts aus fixtures/dummy_saved.json (offline, für Tests und Demos)."""
+    """Returns the sample posts from fixtures/dummy_saved.json (offline, for tests and demos)."""
 
     def fetch_saved(self, time_range: TimeRange) -> list[SavedItem]:
         raw = json.loads(files("li_source").joinpath("fixtures/dummy_saved.json").read_text(encoding="utf-8"))

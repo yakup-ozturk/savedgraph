@@ -2,108 +2,109 @@ from li_core import Analysis, Post
 from li_obsidian import TopicIndex, write_post
 
 INDEX = TopicIndex([
-    {"name": "RAG", "parent": "KI", "aliases": ["Retrieval Augmented Generation", "rag-systems"]},
-    {"name": "KI"},
+    {"name": "RAG", "parent": "AI", "aliases": ["Retrieval Augmented Generation", "rag-systems"]},
+    {"name": "AI"},
 ])
-POST = Post(activity_id="7371234567890123456", url="https://www.linkedin.com/posts/x", author="Max Muster",
-            author_url="https://www.linkedin.com/in/max", text="Zeile 1\n\nZeile 2", local_images=["Assets/linkedin/1_1.png"],
+POST = Post(activity_id="7371234567890123456", url="https://www.linkedin.com/posts/x", author="John Doe",
+            author_url="https://www.linkedin.com/in/john", text="Line 1\n\nLine 2", local_images=["Assets/linkedin/1_1.png"],
             posted_at="2026-09-12T08:00:00+00:00", saved_at="2026-10-01")
-ANALYSIS = Analysis(activity_id=POST.activity_id, title="Agentic RAG: was ist neu?", summary="Kurzfassung",
-                    key_message="Aussage", learnings=["Lernpunkt"], topics=["rag-systems", "RAG", "Neues Thema"],
-                    currency_status="veraltet", successor="GraphRAG", sources=["https://example.com"])
+ANALYSIS = Analysis(activity_id=POST.activity_id, title="Agentic RAG: what is new?", summary="Short summary",
+                    key_message="Statement", learnings=["Learning"], topics=["rag-systems", "RAG", "New Topic"],
+                    currency_status="outdated", successor="GraphRAG", sources=["https://example.com"])
 
 
 def test_topic_normalization():
-    assert INDEX.normalize(["rag-systems", "RAG", " ", "Neu"]) == ["RAG", "Neu"]
+    assert INDEX.normalize(["rag-systems", "RAG", " ", "New"]) == ["RAG", "New"]
 
 
 def test_write_post_creates_note_author_and_topics(tmp_path):
     rel = write_post(tmp_path, POST, ANALYSIS, INDEX)
-    assert rel == "Posts/2026/2026-09-12 – Max Muster – Agentic RAG was ist neu.md"
+    assert rel == "Posts/2026/2026-09-12 – John Doe – Agentic RAG what is new.md"
     note = (tmp_path / rel).read_text(encoding="utf-8")
-    assert 'autor: "[[Max Muster]]"' in note
-    assert 'themen: ["[[RAG]]", "[[Neues Thema]]"]' in note
-    assert "![[Assets/linkedin/1_1.png]]" in note and "- [ ] Lernpunkt" in note and "GraphRAG" in note
-    assert (tmp_path / "Autoren" / "Max Muster.md").exists()
-    assert "**Oberthema:** [[KI]]" in (tmp_path / "Themen" / "RAG.md").read_text(encoding="utf-8")
-    assert "status: vorschlag" in (tmp_path / "Themen" / "Neues Thema.md").read_text(encoding="utf-8")
-    assert (tmp_path / "_Dashboards" / "Übersicht.md").exists()
+    assert 'author: "[[John Doe]]"' in note
+    assert 'topics: ["[[RAG]]", "[[New Topic]]"]' in note
+    assert "![[Assets/linkedin/1_1.png]]" in note and "- [ ] Learning" in note and "GraphRAG" in note
+    assert (tmp_path / "Authors" / "John Doe.md").exists()
+    assert "**Parent topic:** [[AI]]" in (tmp_path / "Topics" / "RAG.md").read_text(encoding="utf-8")
+    assert "status: proposed" in (tmp_path / "Topics" / "New Topic.md").read_text(encoding="utf-8")
+    assert (tmp_path / "_Dashboards" / "Overview.md").exists()
 
 
 def test_rewrite_keeps_user_edits_and_removes_renamed_note(tmp_path):
     first = write_post(tmp_path, POST, ANALYSIS, INDEX)
-    author_note = tmp_path / "Autoren" / "Max Muster.md"
-    author_note.write_text("meine Notiz", encoding="utf-8")
-    ANALYSIS_NEW = Analysis(**{**ANALYSIS.__dict__, "title": "Neuer Titel"})
-    second = write_post(tmp_path, POST, ANALYSIS_NEW, INDEX)
+    author_note = tmp_path / "Authors" / "John Doe.md"
+    author_note.write_text("my note", encoding="utf-8")
+    renamed = Analysis(**{**ANALYSIS.__dict__, "title": "New title"})
+    second = write_post(tmp_path, POST, renamed, INDEX)
     assert first != second and not (tmp_path / first).exists() and (tmp_path / second).exists()
-    assert author_note.read_text(encoding="utf-8") == "meine Notiz"
+    assert author_note.read_text(encoding="utf-8") == "my note"
 
 
 def test_my_notes_survive_rewrite(tmp_path):
     rel = write_post(tmp_path, POST, ANALYSIS, INDEX)
     note = tmp_path / rel
-    note.write_text(note.read_text(encoding="utf-8").split("## Meine Notizen")[0] + "## Meine Notizen\nWichtig für Kapitel 3!", encoding="utf-8")
-    rel2 = write_post(tmp_path, POST, Analysis(**{**ANALYSIS.__dict__, "title": "Umbenannt"}), INDEX)
-    assert "Wichtig für Kapitel 3!" in (tmp_path / rel2).read_text(encoding="utf-8")
+    note.write_text(note.read_text(encoding="utf-8").split("## My notes")[0] + "## My notes\nImportant for chapter 3!", encoding="utf-8")
+    rel2 = write_post(tmp_path, POST, Analysis(**{**ANALYSIS.__dict__, "title": "Renamed"}), INDEX)
+    assert "Important for chapter 3!" in (tmp_path / rel2).read_text(encoding="utf-8")
 
 
 def test_topic_pages_follow_content(tmp_path):
     write_post(tmp_path, POST, ANALYSIS, INDEX)
-    rag = tmp_path / "Themen" / "RAG.md"
+    rag = tmp_path / "Topics" / "RAG.md"
     page = rag.read_text(encoding="utf-8")
-    assert "## Posts (1)" in page and "Agentic RAG was ist neu" in page and "  - Aussage" in page
-    assert "abgelöst durch **GraphRAG**" in page
-    assert "**Unterthemen:** [[RAG]]" in (tmp_path / "Themen" / "KI.md").read_text(encoding="utf-8")
+    assert "## Posts (1)" in page and "Agentic RAG what is new" in page and "  - Statement" in page
+    assert "superseded by **GraphRAG**" in page
+    assert "**Subtopics:** [[RAG]]" in (tmp_path / "Topics" / "AI.md").read_text(encoding="utf-8")
 
-    rag.write_text(page + "\nMeine Gedanken zu RAG", encoding="utf-8")
-    # Analyse ändert sich: Post gehört nicht mehr zu RAG -> Seite passt sich an, eigene Notiz bleibt
-    write_post(tmp_path, POST, Analysis(**{**ANALYSIS.__dict__, "topics": ["Neues Thema"]}), INDEX)
+    rag.write_text(page + "\nMy thoughts on RAG", encoding="utf-8")
+    # The analysis changes: the post no longer belongs to RAG -> page adapts, own note is kept
+    write_post(tmp_path, POST, Analysis(**{**ANALYSIS.__dict__, "topics": ["New Topic"]}), INDEX)
     page = rag.read_text(encoding="utf-8")
-    assert "## Posts (0)" in page and "Meine Gedanken zu RAG" in page
-    assert "## Posts (1)" in (tmp_path / "Themen" / "Neues Thema.md").read_text(encoding="utf-8")
+    assert "## Posts (0)" in page and "My thoughts on RAG" in page
+    assert "## Posts (1)" in (tmp_path / "Topics" / "New Topic.md").read_text(encoding="utf-8")
 
 
 def test_tags_from_topics_parents_and_status(tmp_path):
     rel = write_post(tmp_path, POST, ANALYSIS, INDEX)
     note = (tmp_path / rel).read_text(encoding="utf-8")
-    assert 'tags: ["linkedin", "rag", "ki", "neues-thema", "status/veraltet"]' in note
+    assert 'tags: ["linkedin", "rag", "ai", "new-topic", "status/outdated"]' in note
 
 
 def test_topic_tag_slugs():
     from li_obsidian.topics import topic_tag
-    assert topic_tag("Künstliche Intelligenz") == "künstliche-intelligenz"
-    assert topic_tag("Daten & Plattformen") == "daten-und-plattformen"
-    assert topic_tag("2026") == ""  # rein numerische Tags erlaubt Obsidian nicht
+    assert topic_tag("Artificial Intelligence") == "artificial-intelligence"
+    assert topic_tag("Data & Platforms") == "data-and-platforms"
+    assert topic_tag("Zürich AI") == "zürich-ai"  # non-ASCII letters are allowed in Obsidian tags
+    assert topic_tag("2026") == ""  # Obsidian does not allow purely numeric tags
 
 
 def test_refresh_merges_synonyms_in_existing_notes(tmp_path):
     from li_obsidian.topic_pages import refresh_topics
-    raw = TopicIndex([])  # zuerst ohne Ontologie geschrieben -> Synonym bleibt eigenes Thema
+    raw = TopicIndex([])  # first written without ontology -> alias stays its own topic
     rel = write_post(tmp_path, POST, Analysis(**{**ANALYSIS.__dict__, "topics": ["rag-systems"]}), raw)
-    assert (tmp_path / "Themen" / "rag-systems.md").exists()
+    assert (tmp_path / "Topics" / "rag-systems.md").exists()
 
-    refresh_topics(tmp_path, INDEX)  # jetzt ist rag-systems ein Synonym von RAG
+    refresh_topics(tmp_path, INDEX)  # now rag-systems is an alias of RAG
     note = (tmp_path / rel).read_text(encoding="utf-8")
-    assert 'themen: ["[[RAG]]"]' in note and "## Verknüpfte Themen\n[[RAG]]" in note
-    assert not (tmp_path / "Themen" / "rag-systems.md").exists()
-    assert "## Posts (1)" in (tmp_path / "Themen" / "RAG.md").read_text(encoding="utf-8")
+    assert 'topics: ["[[RAG]]"]' in note and "## Related topics\n[[RAG]]" in note
+    assert not (tmp_path / "Topics" / "rag-systems.md").exists()
+    assert "## Posts (1)" in (tmp_path / "Topics" / "RAG.md").read_text(encoding="utf-8")
 
 
 def test_obsolete_page_with_user_notes_is_kept(tmp_path):
     from li_obsidian.topic_pages import refresh_topics
-    rel = write_post(tmp_path, POST, Analysis(**{**ANALYSIS.__dict__, "topics": ["rag-systems"]}), TopicIndex([]))
-    page = tmp_path / "Themen" / "rag-systems.md"
-    page.write_text(page.read_text(encoding="utf-8") + "\nwichtig", encoding="utf-8")
+    write_post(tmp_path, POST, Analysis(**{**ANALYSIS.__dict__, "topics": ["rag-systems"]}), TopicIndex([]))
+    page = tmp_path / "Topics" / "rag-systems.md"
+    page.write_text(page.read_text(encoding="utf-8") + "\nimportant", encoding="utf-8")
     refresh_topics(tmp_path, INDEX)
     assert page.exists()
 
 
 def test_parent_change_in_topics_yaml_updates_page(tmp_path):
     write_post(tmp_path, POST, ANALYSIS, INDEX)
-    moved = TopicIndex([{"name": "RAG", "parent": "Suche"}, {"name": "Suche"}, {"name": "KI"}])
+    moved = TopicIndex([{"name": "RAG", "parent": "Search"}, {"name": "Search"}, {"name": "AI"}])
     from li_obsidian.topic_pages import refresh_topics
     refresh_topics(tmp_path, moved)
-    assert "**Oberthema:** [[Suche]]" in (tmp_path / "Themen" / "RAG.md").read_text(encoding="utf-8")
+    assert "**Parent topic:** [[Search]]" in (tmp_path / "Topics" / "RAG.md").read_text(encoding="utf-8")
     note = next((tmp_path / "Posts").rglob("*.md")).read_text(encoding="utf-8")
-    assert '"rag", "suche"' in note and '"ki"' not in note  # Tags folgen der neuen Hierarchie
+    assert '"rag", "search"' in note and '"ai"' not in note  # tags follow the new hierarchy

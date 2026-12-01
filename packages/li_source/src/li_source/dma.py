@@ -1,4 +1,4 @@
-"""LinkedIn Member Data Portability API (EU/DMA). Domain ACTOR_SAVE_ITEM = gespeicherte Posts (Datum + URL)."""
+"""LinkedIn Member Data Portability API (EU/DMA). Domain ACTOR_SAVE_ITEM = saved posts (date + URL)."""
 import json
 import logging
 import urllib.error
@@ -11,7 +11,7 @@ from li_source.base import filter_range
 log = logging.getLogger(__name__)
 
 API = "https://api.linkedin.com/rest"
-VERSION = "202312"  # DMA-Endpunkte akzeptieren nur diese Version (andere -> 426)
+VERSION = "202312"  # DMA endpoints only accept this version (others -> 426)
 MAX_PAGES = 200
 
 
@@ -25,7 +25,7 @@ def dma_get(path: str) -> dict:
 
 
 def snapshot_rows(domain: str, get: Callable[[str], dict] = dma_get) -> list[dict]:
-    """Alle Seiten einer Domain; eine 404 bedeutet Seitenende bzw. 'noch nicht verarbeitet'."""
+    """All pages of a domain; a 404 means end of pages or 'not processed yet'."""
     rows: list[dict] = []
     for start in range(MAX_PAGES):
         try:
@@ -40,7 +40,7 @@ def snapshot_rows(domain: str, get: Callable[[str], dict] = dma_get) -> list[dic
 
 
 def _pick(row: dict, known: str, *needles: str) -> str:
-    """Bekanntes Feld (Stand 2026-11), sonst tolerant per Teilstring – falls LinkedIn Feldnamen ändert."""
+    """Known field name (as of 2026-11), otherwise a tolerant substring match in case LinkedIn renames fields."""
     if row.get(known):
         return str(row[known])
     for key, value in row.items():
@@ -50,7 +50,7 @@ def _pick(row: dict, known: str, *needles: str) -> str:
 
 
 def parse_rows(rows: list[dict]) -> list[SavedItem]:
-    """ACTOR_SAVE_ITEM-Zeilen: {'savedItem': '<url>', 'CreatedTime': '2026-11-15 14:01:54'}."""
+    """ACTOR_SAVE_ITEM rows: {'savedItem': '<url>', 'CreatedTime': '2026-11-15 14:01:54'}."""
     items: dict[str, SavedItem] = {}
     for row in rows:
         url = _pick(row, "savedItem", "url", "link", "item")
@@ -67,5 +67,5 @@ class DmaSource:
     def fetch_saved(self, time_range: TimeRange) -> list[SavedItem]:
         items = parse_rows(snapshot_rows("ACTOR_SAVE_ITEM", self.get))
         if not items:
-            log.info("ACTOR_SAVE_ITEM: noch nicht verarbeitet (No data found)")
+            log.info("ACTOR_SAVE_ITEM: not processed yet (No data found)")
         return filter_range(items, time_range)

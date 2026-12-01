@@ -1,6 +1,7 @@
-# Standardwerte für `python start.py` – Parameter beim Aufruf überschreiben sie.
-vault_path: ./vault   # Pfad zu deinem Obsidian-Vault; VAULT_PATH in .env hat Vorrang
-default_source: linkedin   # linkedin | urls | demo         (--quelle)
-default_range: 3m          # 1m, 3m, 6m, 1y, 90d, 2026-08-01..2026-09-30   (--zeitraum)
-limit_per_run: 10          # Posts pro Runde                (--anzahl)
-default_rounds: alle       # Zahl oder 'alle' = bis der Zeitraum komplett ist (--runden)
+# Defaults for `python start.py` – command-line options override them.
+vault_path: ./vault         # path to your Obsidian vault; VAULT_PATH in .env takes precedence
+default_source: linkedin    # linkedin | urls | demo                                  (--source)
+default_range: 3m           # 1m, 3m, 6m, 1y, 90d, 2026-08-01..2026-09-30              (--range)
+limit_per_run: 10           # posts per round                                          (--limit)
+default_rounds: all         # number or 'all' = until the time range is complete       (--rounds)
+analysis_language: English  # language of summaries, learnings etc. written by Claude

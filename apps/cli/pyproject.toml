@@ -1,7 +1,7 @@
 [project]
 name = "li-insights"
 version = "0.1.0"
-description = "Pipeline: gespeicherte LinkedIn-Posts -> Obsidian"
+description = "Pipeline: saved LinkedIn posts -> Obsidian"
 requires-python = ">=3.11"
 dependencies = ["li-core", "li-source", "li-content", "li-media", "li-store", "li-obsidian"]
 

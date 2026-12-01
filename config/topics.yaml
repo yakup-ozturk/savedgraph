@@ -1,49 +1,49 @@
-# Leichtgewichtige Ontologie: kontrolliertes Themenvokabular.
-# name = kanonischer Name (wird zur Obsidian-Notiz in Themen/), parent = Oberthema, aliases = Synonyme.
-# Optional: tag = eigenes Obsidian-Tag (Standard: Name klein, Leerzeichen -> '-', z. B. "ki-agenten").
-# Post-Notizen bekommen automatisch Tags für ihre Themen UND alle Oberthemen + status/<aktualität>.
-# Neue Themen schlägt der Skill post-analysis vor; erst nach Bestätigung hier eintragen.
-# Diese Liste ist ein Beispiel – passe sie an deine eigenen Interessensgebiete an.
-# Nach Änderungen: python -X utf8 -m li_obsidian refresh  (aktualisiert Themenseiten, Synonyme in Posts und Tags)
+# Lightweight ontology: controlled topic vocabulary.
+# name = canonical name (becomes an Obsidian note in Topics/), parent = parent topic, aliases = synonyms.
+# Optional: tag = custom Obsidian tag (default: lowercase name, spaces -> '-', e.g. "ai-agents").
+# Post notes automatically get tags for their topics AND all parent topics + status/<currency>.
+# The post-analysis skill proposes new topics; add them here only after confirming them.
+# This list is an example – adapt it to your own areas of interest.
+# After changes: python -X utf8 -m li_obsidian refresh  (updates topic pages, aliases in posts and tags)
 topics:
-  # ── Künstliche Intelligenz ────────────────────────────────────────────
-  - name: Künstliche Intelligenz
-    aliases: [KI, AI, Artificial Intelligence]
-  - name: KI-Governance
-    parent: Künstliche Intelligenz
-    aliases: [AI Governance, Governance]
-  - name: KI-Sicherheit
-    parent: Künstliche Intelligenz
-    aliases: [Sicherheit, AI Security, Security]
+  # ── Artificial Intelligence ───────────────────────────────────────────
+  - name: Artificial Intelligence
+    aliases: [AI, KI, Künstliche Intelligenz]
+  - name: AI Governance
+    parent: Artificial Intelligence
+    aliases: [Governance, KI-Governance]
+  - name: AI Security
+    parent: Artificial Intelligence
+    aliases: [Security, KI-Sicherheit, Sicherheit]
   - name: Guardrails
-    parent: KI-Sicherheit
-  - name: Agent-Sandbox
-    parent: KI-Sicherheit
-    aliases: [Sandbox]
+    parent: AI Security
+  - name: Agent Sandbox
+    parent: AI Security
+    aliases: [Sandbox, Agent-Sandbox]
 
   # ── Machine Learning ──────────────────────────────────────────────────
   - name: Machine Learning
-    parent: Künstliche Intelligenz
+    parent: Artificial Intelligence
     aliases: [ML, Deep Learning]
   - name: Reinforcement Learning
     parent: Machine Learning
     aliases: [RL]
-  - name: Modellbewertung
+  - name: Model Evaluation
     parent: Machine Learning
-    aliases: [Model Evaluation, ROC-AUC, PR-AUC]
+    aliases: [ROC-AUC, PR-AUC, Modellbewertung]
   - name: XGBoost
     parent: Machine Learning
     aliases: [Gradient Boosting]
   - name: MLOps
     parent: Machine Learning
-  - name: Entscheidungsmodell
+  - name: Decision Models
     parent: Machine Learning
-    aliases: [Entscheidungsmodelle, Decision Model, Decision Models, Klassifikator]
+    aliases: [Decision Model, Classifier, Entscheidungsmodell, Entscheidungsmodelle]
 
   # ── LLM ───────────────────────────────────────────────────────────────
   - name: LLM
-    parent: Künstliche Intelligenz
-    aliases: [Large Language Model, Sprachmodell, GPT]
+    parent: Artificial Intelligence
+    aliases: [Large Language Model, GPT, Sprachmodell]
   - name: Transformer
     parent: LLM
   - name: MoE
@@ -52,9 +52,9 @@ topics:
   - name: Latent Reasoning
     parent: LLM
     aliases: [Hybrid Reasoning]
-  - name: Long-Context
+  - name: Long Context
     parent: LLM
-    aliases: [Long Context, Kontextfenster]
+    aliases: [Long-Context, Context Window, Kontextfenster]
   - name: Claude
     parent: LLM
     aliases: [Fable, Opus, Sonnet, Haiku]
@@ -71,23 +71,23 @@ topics:
   - name: RAG
     parent: LLM
     aliases: [Retrieval Augmented Generation, Agentic RAG, GraphRAG]
-  - name: Vektordatenbank
+  - name: Vector Database
     parent: RAG
-    aliases: [Vector Database, Vektorsuche, Embeddings]
-  - name: LLM-Inferenz
+    aliases: [Vector Search, Embeddings, Vektordatenbank, Vektorsuche]
+  - name: LLM Inference
     parent: LLM
-    aliases: [Inferenz, Inference, Inference Serving]
+    aliases: [Inference, Inference Serving, LLM-Inferenz, Inferenz]
   - name: Ollama
-    parent: LLM-Inferenz
+    parent: LLM Inference
   - name: vLLM
-    parent: LLM-Inferenz
+    parent: LLM Inference
   - name: SGLang
-    parent: LLM-Inferenz
+    parent: LLM Inference
   - name: Test-Time Compute
-    parent: LLM-Inferenz
-  - name: KV-Cache
-    parent: LLM-Inferenz
-    aliases: [Cache-Engineering, Prompt Caching]
+    parent: LLM Inference
+  - name: KV Cache
+    parent: LLM Inference
+    aliases: [KV-Cache, Cache Engineering, Prompt Caching]
   - name: LLMOps
     parent: LLM
     aliases: [LLM Ops, AgentOps]
@@ -96,104 +96,103 @@ topics:
     aliases: [Tracing, Monitoring]
   - name: LiteLLM
     parent: LLMOps
-  - name: LLM-Evaluierung
+  - name: LLM Evaluation
     parent: LLMOps
-    aliases: [AI-Evals, Evals, LLM Evaluation, Agent-Evaluierung]
+    aliases: [AI Evals, Evals, Agent Evaluation, LLM-Evaluierung]
   - name: RAGAS
-    parent: LLM-Evaluierung
-  - name: Token-Optimierung
+    parent: LLM Evaluation
+  - name: Token Optimization
     parent: LLMOps
-    aliases: [KI-Kostenoptimierung, Kostenoptimierung, Token-Pruning]
+    aliases: [AI Cost Optimization, Cost Optimization, Token Pruning, Token-Optimierung]
 
-  # ── KI-Agenten ────────────────────────────────────────────────────────
-  - name: KI-Agenten
-    parent: Künstliche Intelligenz
-    aliases: [AI Agents, Agents, Agentic AI, Multi-Agent]
-  - name: Agent-Design-Patterns
-    parent: KI-Agenten
-    aliases: [Agent Patterns, Agent-Architekturen, ReAct]
-  - name: Agent-Gedächtnis
-    parent: KI-Agenten
-    aliases: [Agent Memory, Memory]
+  # ── AI Agents ─────────────────────────────────────────────────────────
+  - name: AI Agents
+    parent: Artificial Intelligence
+    aliases: [Agents, Agentic AI, Multi-Agent, KI-Agenten]
+  - name: Agent Design Patterns
+    parent: AI Agents
+    aliases: [Agent Patterns, Agent Architectures, ReAct, Agent-Design-Patterns]
+  - name: Agent Memory
+    parent: AI Agents
+    aliases: [Memory, Agent-Gedächtnis]
   - name: Harness Engineering
-    parent: KI-Agenten
+    parent: AI Agents
     aliases: [Agent Harness, Harnessing]
-  - name: Agent-Frameworks
-    parent: KI-Agenten
-    aliases: [Agent Framework]
+  - name: Agent Frameworks
+    parent: AI Agents
+    aliases: [Agent Framework, Agent-Frameworks]
   - name: LangChain
-    parent: Agent-Frameworks
+    parent: Agent Frameworks
     aliases: [LangGraph, LangSmith, LangFlow]
   - name: Pydantic AI
-    parent: Agent-Frameworks
-  - name: Agent-Protokolle
-    parent: KI-Agenten
-    aliases: [Agent Protocols, Tool Calling, Tool-Anbindung]
+    parent: Agent Frameworks
+  - name: Agent Protocols
+    parent: AI Agents
+    aliases: [Tool Calling, Tool Integration, Agent-Protokolle]
   - name: MCP
-    parent: Agent-Protokolle
+    parent: Agent Protocols
     aliases: [Model Context Protocol, FastMCP]
   - name: UTCP
-    parent: Agent-Protokolle
+    parent: Agent Protocols
     aliases: [Universal Tool Calling Protocol]
   - name: A2A
-    parent: Agent-Protokolle
+    parent: Agent Protocols
     aliases: [Agent2Agent, Agent-to-Agent Protocol]
   - name: Coding Agents
-    parent: KI-Agenten
+    parent: AI Agents
     aliases: [Coding Agent, AI Coding]
   - name: Claude Code
     parent: Coding Agents
-  - name: Claude-Skills
+  - name: Claude Skills
     parent: Claude Code
-    aliases: [Claude Skills, Agent Skills, Skills]
+    aliases: [Agent Skills, Skills, Claude-Skills]
   - name: Voice AI
-    parent: KI-Agenten
-    aliases: [Voice Agents, Sprach-KI]
+    parent: AI Agents
+    aliases: [Voice Agents]
   - name: STT
     parent: Voice AI
     aliases: [Speech-to-Text]
 
-  # ── Daten & Wissen ────────────────────────────────────────────────────
-  - name: Daten & Plattformen
-    aliases: [Data Engineering, Data Platform]
+  # ── Data & Knowledge ──────────────────────────────────────────────────
+  - name: Data & Platforms
+    aliases: [Data Engineering, Data Platform, Daten & Plattformen]
   - name: Databricks
-    parent: Daten & Plattformen
+    parent: Data & Platforms
     aliases: [Lakehouse, Delta Lake, Unity Catalog]
   - name: Data Mesh
-    parent: Daten & Plattformen
+    parent: Data & Platforms
   - name: Business Intelligence
-    parent: Daten & Plattformen
+    parent: Data & Platforms
     aliases: [BI, Dashboards]
-  - name: Wissensrepräsentation
-    parent: Daten & Plattformen
-    aliases: [Knowledge Representation, Strukturiertes Wissen]
-  - name: Wissensgraph
-    parent: Wissensrepräsentation
-    aliases: [Wissensgraphen, Wissengraph, Knowledge Graph, Knowledge Graphs, KG]
-  - name: Code-Graph
-    parent: Wissensgraph
-    aliases: [Codebase Graph]
-  - name: Graph-Datenbank
-    parent: Wissensrepräsentation
-    aliases: [Graph Database, Neo4j]
-  - name: Ontologie
-    parent: Wissensrepräsentation
-    aliases: [Ontologien, Ontology, OWL]
+  - name: Knowledge Representation
+    parent: Data & Platforms
+    aliases: [Structured Knowledge, Wissensrepräsentation]
+  - name: Knowledge Graph
+    parent: Knowledge Representation
+    aliases: [Knowledge Graphs, KG, Wissensgraph, Wissensgraphen]
+  - name: Code Graph
+    parent: Knowledge Graph
+    aliases: [Codebase Graph, Code-Graph]
+  - name: Graph Database
+    parent: Knowledge Representation
+    aliases: [Neo4j, Graph-Datenbank]
+  - name: Ontology
+    parent: Knowledge Representation
+    aliases: [Ontologies, OWL, Ontologie]
   - name: Semantic Layer
-    parent: Wissensrepräsentation
-    aliases: [Semantischer Kontext, Semantic Context]
+    parent: Knowledge Representation
+    aliases: [Semantic Context]
 
-  # ── Weitere ───────────────────────────────────────────────────────────
+  # ── Other ─────────────────────────────────────────────────────────────
   - name: Supply Chain
-    aliases: [SCM, Lieferkette, Supply Chain Management, Value Chain, Wertschöpfungskette]
-  - name: Softwarearchitektur
-    aliases: [Architecture, Software Architecture]
+    aliases: [SCM, Supply Chain Management, Value Chain, Lieferkette]
+  - name: Software Architecture
+    aliases: [Architecture, Softwarearchitektur]
   - name: gRPC
-    parent: Softwarearchitektur
+    parent: Software Architecture
   - name: Reverse Engineering
-    parent: Softwarearchitektur
+    parent: Software Architecture
   - name: Legacy Modernization
-    parent: Softwarearchitektur
-    aliases: [Legacy-Modernisierung]
-  - name: Karriere & Leadership
-    aliases: [Leadership, Karriere, Management]
+    parent: Software Architecture
+  - name: Career & Leadership
+    aliases: [Leadership, Career, Management, Karriere & Leadership]

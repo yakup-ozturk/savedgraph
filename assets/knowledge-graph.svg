@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Schema des Wissensgraphen: Themen, Posts und Autoren">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Knowledge graph schema: topics, posts and authors">
   <style>
     text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
     .tl { font-size: 13px; font-weight: 700; fill: #1f2328; }
@@ -36,7 +36,7 @@
     <circle cx="190" cy="215" r="24"/>
     <circle cx="590" cy="225" r="22"/>
   </g>
-  <text class="tl" x="380" y="186" text-anchor="middle">KI-Agenten</text>
+  <text class="tl" x="380" y="186" text-anchor="middle">AI Agents</text>
   <text class="tl" x="190" y="61" text-anchor="middle">RAG</text>
   <text class="tl" x="585" y="61" text-anchor="middle">MCP</text>
   <text class="tl" x="148" y="250" text-anchor="middle">LLM</text>
@@ -51,9 +51,9 @@
   </g>
   <circle cx="300" cy="205" r="11" fill="#e5534b"/>
   <text class="pl" x="300" y="94">Agentic RAG</text>
-  <text class="pl" x="470" y="106">MCP-Tools</text>
-  <text class="pl" x="498" y="200">SC-Risiken</text>
-  <text class="pl" x="20" y="130">GraphRAG-Praxis</text>
+  <text class="pl" x="470" y="106">MCP tools</text>
+  <text class="pl" x="498" y="200">SC risks</text>
+  <text class="pl" x="20" y="130">GraphRAG in practice</text>
   <text class="pl" x="310" y="244">AgentExecutor → LangGraph</text>
 
   <!-- authors -->
@@ -72,11 +72,11 @@
 
   <!-- legend -->
   <g transform="translate(20 312)">
-    <circle cx="8" cy="0" r="7" fill="#7C3AED"/><text class="lg" x="22" y="4">Thema (Ontologie)</text>
+    <circle cx="8" cy="0" r="7" fill="#7C3AED"/><text class="lg" x="22" y="4">Topic (ontology)</text>
     <circle cx="150" cy="0" r="6" fill="#0A66C2"/><text class="lg" x="163" y="4">Post</text>
-    <circle cx="215" cy="0" r="6" fill="#e5534b"/><text class="lg" x="228" y="4">Post, veraltet</text>
-    <circle cx="335" cy="0" r="5" fill="#2da44e"/><text class="lg" x="347" y="4">Autor</text>
-    <line x1="400" y1="0" x2="430" y2="0" class="ep"/><text class="lg" x="438" y="4">Oberthema</text>
-    <text class="lg" x="720" y="4" text-anchor="end">Schema · Dummy-Daten</text>
+    <circle cx="215" cy="0" r="6" fill="#e5534b"/><text class="lg" x="228" y="4">Post, outdated</text>
+    <circle cx="335" cy="0" r="5" fill="#2da44e"/><text class="lg" x="347" y="4">Author</text>
+    <line x1="400" y1="0" x2="430" y2="0" class="ep"/><text class="lg" x="438" y="4">Parent topic</text>
+    <text class="lg" x="720" y="4" text-anchor="end">Schema · dummy data</text>
   </g>
 </svg>

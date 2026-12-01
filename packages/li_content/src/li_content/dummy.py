@@ -7,7 +7,7 @@ _FIXTURES = files("li_content").joinpath("fixtures")
 
 
 class DummyFetcher:
-    """Inhalte zu den Dummy-Posts aus li_source; Bilder als file://-URLs auf lokale PNGs."""
+    """Content for the dummy posts from li_source; images as file:// URLs pointing to local PNGs."""
 
     def __init__(self):
         self.posts = json.loads(_FIXTURES.joinpath("dummy_posts.json").read_text(encoding="utf-8"))

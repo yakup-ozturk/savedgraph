@@ -1,7 +1,7 @@
 [project]
 name = "li-obsidian"
 version = "0.1.0"
-description = "Post-, Autoren- und Themennotizen + Dashboard im Obsidian-Vault"
+description = "Post, author and topic notes + dashboard in the Obsidian vault"
 requires-python = ">=3.11"
 dependencies = ["li-core", "li-content"]
 

@@ -1,6 +1,6 @@
-"""Analyse ohne Chat: startet Claude Code headless (`claude -p`) mit dem Skill post-analysis.
+"""Analysis without a chat: runs Claude Code headless (`claude -p`) with the post-analysis skill.
 
-Läuft über das Claude-Code-Abo (kein API-Key). Claude darf nur lesen, im Web suchen und JSON-Dateien schreiben.
+Uses the Claude Code subscription (no API key). Claude may only read, search the web and write JSON files.
 """
 import json
 import logging
@@ -14,39 +14,41 @@ log = logging.getLogger("li-insights")
 
 ALLOWED_TOOLS = ["Read", "Write", "Glob", "Grep", "WebSearch", "WebFetch", "Skill"]
 
-PROMPT = """Analysiere die folgenden gespeicherten LinkedIn-Posts strikt nach dem Skill post-analysis \
-(inkl. tech-currency-check). Keine Rückfragen, keine anderen Dateien ändern.
+PROMPT = """Analyze the following saved LinkedIn posts strictly following the post-analysis skill \
+(including tech-currency-check). No questions, do not modify any other files.
+Write all texts in {language}.
 
-Für jede activity_id:
-- Post lesen: data/posts/<activity_id>.json
-- Bilder ansehen: {vault}/<local_images-Eintrag>
-- Ergebnis schreiben: data/analysis/<activity_id>.json (Schema aus dem Skill)
+For each activity_id:
+- Read the post: data/posts/<activity_id>.json
+- Look at the images: {vault}/<local_images entry>
+- Write the result: data/analysis/<activity_id>.json (schema from the skill)
 
 activity_ids:
 {ids}
 
-Gib am Ende pro Post genau eine Zeile aus: <activity_id> | <titel> | <themen> | <status>"""
+At the end print exactly one line per post: <activity_id> | <title> | <topics> | <status>"""
 
 
 def analyze(ids: list[str], analysis_dir: Path, vault: Path, model: str | None = None, timeout_min: int = 30) -> list[str]:
-    """Analysiert die Posts in einer Claude-Session. Gibt die IDs zurück, für die danach gültiges JSON existiert."""
+    """Analyzes the posts in one Claude session. Returns the IDs for which valid JSON exists afterwards."""
     if not ids:
-        log.info("Nichts zu analysieren")
+        log.info("Nothing to analyze")
         return []
     claude = shutil.which("claude")
     if not claude:
-        raise SystemExit("Claude-Code-CLI nicht gefunden (npm install -g @anthropic-ai/claude-code)")
+        raise SystemExit("Claude Code CLI not found (npm install -g @anthropic-ai/claude-code)")
     analysis_dir.mkdir(parents=True, exist_ok=True)
     cmd = [claude, "-p", "--permission-mode", "acceptEdits", "--add-dir", str(vault),
            "--allowedTools", *ALLOWED_TOOLS]
     if model:
         cmd += ["--model", model]
-    log.info("Claude analysiert %d Posts (kann einige Minuten dauern) …", len(ids))
-    prompt = PROMPT.format(vault=vault.as_posix(), ids="\n".join(ids))
-    # Prompt über stdin: robust gegen Zeilenumbrüche/Sonderzeichen im Windows-.cmd-Shim
+    log.info("Claude is analyzing %d posts (this can take a few minutes) …", len(ids))
+    language = config.settings().get("analysis_language", "English")
+    prompt = PROMPT.format(vault=vault.as_posix(), ids="\n".join(ids), language=language)
+    # Prompt via stdin: robust against line breaks/special characters in the Windows .cmd shim
     result = subprocess.run(cmd, input=prompt, text=True, encoding="utf-8", cwd=config.ROOT, timeout=timeout_min * 60)
     if result.returncode:
-        log.warning("Claude beendete mit Code %s", result.returncode)
+        log.warning("Claude exited with code %s", result.returncode)
 
     done = []
     for i in ids:
@@ -58,5 +60,5 @@ def analyze(ids: list[str], analysis_dir: Path, vault: Path, model: str | None =
                 continue
         except (FileNotFoundError, json.JSONDecodeError):
             pass
-        log.warning("Keine gültige Analyse für %s", i)
+        log.warning("No valid analysis for %s", i)
     return done

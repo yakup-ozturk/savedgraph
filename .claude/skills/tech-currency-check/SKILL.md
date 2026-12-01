@@ -1,27 +1,27 @@
 ---
 name: tech-currency-check
-description: Prüft, ob die Architektur, das Tool oder die Methode aus einem LinkedIn-Post noch aktuell ist oder ob es einen neueren Ansatz gibt. Teil von post-analysis.
+description: Checks whether the architecture, tool or method from a LinkedIn post is still current or whether a newer approach exists. Part of post-analysis.
 ---
 
-# Aktualitätsprüfung
+# Currency check
 
-## Wann prüfen
-- **Technischer Inhalt** (Framework, Modell, Architektur, API, Methode) → prüfen.
-- **Nicht-technisch** (Karriere, Leadership, Meinung) → `currency_status: "aktuell"`, keine Suche, `currency_note` leer.
+## When to check
+- **Technical content** (framework, model, architecture, API, method) → check.
+- **Non-technical** (career, leadership, opinion) → `currency_status: "current"`, no search, `currency_note` empty.
 
-## Vorgehen (max. 2 Websuchen pro Post)
-1. Kerntechnologie + Behauptung des Posts in einem Satz benennen. Veröffentlichungsdatum (`posted_at`) beachten.
-2. Suche, z. B. `"<Technologie> deprecated OR successor <aktuelles Jahr>"` oder `"<Technologie> vs <naheliegende Alternative>"`.
-3. Einordnen:
-   | Status | Kriterium |
+## Steps (max. 2 web searches per post)
+1. Name the core technology + the post's claim in one sentence. Take the publication date (`posted_at`) into account.
+2. Search, e.g. `"<technology> deprecated OR successor <current year>"` or `"<technology> vs <obvious alternative>"`.
+3. Classify:
+   | Status | Criterion |
    |---|---|
-   | aktuell | Ansatz ist weiterhin Stand der Technik / empfohlen |
-   | teilweise-veraltet | Kernidee gilt, aber Tool/API/Version wurde ersetzt |
-   | veraltet | offiziell abgelöst, deprecated oder klar überholt |
-   | unklar | keine belastbare Quelle gefunden |
-4. `successor` = konkreter Name des neueren Ansatzes (nur wenn belegt).
-5. **Jede Einstufung außer "aktuell ohne Suche" braucht mindestens eine Quelle** in `sources` (offizielle Doku/Changelog vor Blogposts).
+   | current | the approach is still state of the art / recommended |
+   | partially-outdated | the core idea holds, but the tool/API/version was replaced |
+   | outdated | officially superseded, deprecated or clearly obsolete |
+   | unclear | no reliable source found |
+4. `successor` = concrete name of the newer approach (only if backed by a source).
+5. **Every rating except "current without search" needs at least one source** in `sources` (official docs/changelogs before blog posts).
 
-## Nicht tun
-- Kein "veraltet" nur weil der Post älter ist.
-- Keine Quelle erfinden; im Zweifel `unklar`.
+## Don't
+- Do not rate "outdated" just because the post is older.
+- Do not invent sources; when in doubt use `unclear`.

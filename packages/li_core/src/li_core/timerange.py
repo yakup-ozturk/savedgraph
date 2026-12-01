@@ -1,4 +1,4 @@
-"""Zeitraum-Eingaben: '3m', '90d', '2w', '1y' oder '2026-08-01..2026-11-15'."""
+"""Time range input: '3m', '90d', '2w', '1y' or '2026-08-01..2026-11-15'."""
 import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -12,7 +12,7 @@ class TimeRange:
     end: date
 
     def contains(self, iso: str) -> bool:
-        """Leere/ungültige Datumsangaben zählen als 'im Zeitraum', damit nichts still verloren geht."""
+        """Empty/invalid dates count as 'in range' so nothing gets dropped silently."""
         if not iso:
             return True
         try:
@@ -30,4 +30,4 @@ def parse_range(spec: str, today: date | None = None) -> TimeRange:
     if ".." in spec:
         left, right = (s.strip() for s in spec.split("..", 1))
         return TimeRange(date.fromisoformat(left) if left else date.min, date.fromisoformat(right) if right else today)
-    raise ValueError(f"Unbekannter Zeitraum: {spec!r} (Beispiele: 3m, 90d, 2026-08-01..2026-11-15)")
+    raise ValueError(f"Unknown time range: {spec!r} (examples: 3m, 90d, 2026-08-01..2026-11-15)")

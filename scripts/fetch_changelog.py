@@ -1,12 +1,12 @@
-"""Sichert alle memberChangeLogs-Events nach data/changelog/<id>.json (LinkedIn hält sie nur 28 Tage).
+"""Backs up all memberChangeLogs events to data/changelog/<id>.json (LinkedIn keeps them for 28 days only).
 
-Aufruf: python scripts/fetch_changelog.py   (mindestens wöchentlich laufen lassen)
+Usage: python scripts/fetch_changelog.py   (run at least weekly)
 """
 from _common import DATA, dma_get, log, read_json, write_json
 
 OUT = DATA / "changelog"
 STATE = OUT / "_state.json"
-COUNT = 50  # API-Maximum
+COUNT = 50  # API maximum
 MAX_PAGES = 100
 
 
@@ -18,7 +18,7 @@ def main() -> None:
     for page in range(MAX_PAGES):
         query = f"memberChangeLogs?q=memberAndApplication&count={COUNT}&start={page * COUNT}"
         if start_time:
-            query += f"&startTime={start_time}"  # inklusiv -> letztes Event kommt erneut, wird per id dedupliziert
+            query += f"&startTime={start_time}"  # inclusive -> the last event comes again and is deduplicated by id
         events = dma_get(query).get("elements", [])
         for ev in events:
             path = OUT / f"{ev['id']}.json"
@@ -29,7 +29,7 @@ def main() -> None:
         if len(events) < COUNT:
             break
     write_json(STATE, {"last_processed_at": latest or None})
-    log.info("%d neue Changelog-Events gespeichert -> %s", saved, OUT)
+    log.info("%d new changelog events saved -> %s", saved, OUT)
 
 
 if __name__ == "__main__":

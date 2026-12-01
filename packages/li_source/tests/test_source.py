@@ -21,7 +21,7 @@ def test_dummy_filters_by_saved_date():
 
 def test_manual_source(tmp_path):
     f = tmp_path / "urls.txt"
-    f.write_text("# Kommentar\nhttps://www.linkedin.com/feed/update/urn:li:activity:7371234567890123456/ 2026-10-01\n",
+    f.write_text("# comment\nhttps://www.linkedin.com/feed/update/urn:li:activity:7371234567890123456/ 2026-10-01\n",
                  encoding="utf-8")
     [item] = ManualSource(f).fetch_saved(ALL)
     assert item.activity_id == "7371234567890123456" and item.saved_at == "2026-10-01"

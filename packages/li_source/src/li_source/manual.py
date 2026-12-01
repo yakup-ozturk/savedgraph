@@ -5,7 +5,7 @@ from li_source.base import filter_range
 
 
 class ManualSource:
-    """Liest URLs aus einer Textdatei (eine pro Zeile, optional '<url> <speicherdatum>')."""
+    """Reads URLs from a text file (one per line, optionally '<url> <save date>')."""
 
     def __init__(self, path: Path | None = None):
         self.path = path or config.data_dir() / "manual_urls.txt"

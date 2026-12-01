@@ -1,4 +1,4 @@
-"""Tool-Logik ohne MCP-Abhängigkeit (separat testbar). server.py registriert diese Funktionen als MCP-Tools."""
+"""Tool logic without the MCP dependency (testable on its own). server.py registers these functions as MCP tools."""
 from li_content import FETCHERS, enrich, load_cached
 from li_content.service import save_cached
 from li_core import SavedItem, activity_id, config, parse_range, to_dict
@@ -17,13 +17,13 @@ def get_post(url_or_id: str, fetcher: str = "public") -> dict:
         return to_dict(cached)
     url = url_or_id if url_or_id.startswith("http") else f"https://www.linkedin.com/feed/update/urn:li:activity:{act}/"
     posts = enrich([SavedItem(url=url, activity_id=act)], FETCHERS[fetcher](), limit=1)
-    return to_dict(posts[0]) if posts else {"error": f"Kein Inhalt für {url} gefunden (nicht öffentlich?)"}
+    return to_dict(posts[0]) if posts else {"error": f"No content found for {url} (not public?)"}
 
 
 def download_media(activity_id_: str) -> dict:
     post = load_cached(activity_id_)
     if not post:
-        return {"error": "Post nicht im Cache – zuerst li_get_post aufrufen"}
+        return {"error": "Post not in cache – call li_get_post first"}
     post.local_images = download_images(post, config.vault_dir() / "Assets" / "linkedin")
     save_cached(post)
     return {"activity_id": activity_id_, "local_images": post.local_images, "vault": str(config.vault_dir())}

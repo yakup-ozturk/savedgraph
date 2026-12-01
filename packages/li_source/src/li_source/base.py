@@ -4,7 +4,7 @@ from li_core import SavedItem, TimeRange
 
 
 class Source(Protocol):
-    """Jede Quelle liefert gespeicherte Posts im Zeitraum (gefiltert nach Speicherdatum)."""
+    """Every source returns the saved posts within a time range (filtered by save date)."""
 
     def fetch_saved(self, time_range: TimeRange) -> list[SavedItem]: ...
 

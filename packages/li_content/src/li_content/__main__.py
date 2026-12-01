@@ -1,6 +1,6 @@
 """python -m li_content <url> [<url> ...] [--fetcher public|dummy] [--no-cache]
 
-Holt Autor, Text und Bilder eines oder mehrerer Posts und gibt sie als JSON aus.
+Fetches author, text and images of one or more posts and prints them as JSON.
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("urls", nargs="+")
     ap.add_argument("--fetcher", choices=FETCHERS, default="public")
-    ap.add_argument("--no-cache", action="store_true", help="nicht in data/posts schreiben")
+    ap.add_argument("--no-cache", action="store_true", help="do not write to data/posts")
     args = ap.parse_args()
     items = [SavedItem(url=u, activity_id=activity_id(u)) for u in args.urls]
     directory = Path(tempfile.mkdtemp()) if args.no_cache else None

@@ -1,7 +1,7 @@
 [project]
 name = "li-content"
 version = "0.1.0"
-description = "Inhalt gespeicherter Posts (Autor, Text, Bilder) aus der öffentlichen Ansicht, mit Cache"
+description = "Content of saved posts (author, text, images) from the public view, with cache"
 requires-python = ">=3.11"
 dependencies = ["li-core"]
 

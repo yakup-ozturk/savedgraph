@@ -1,4 +1,4 @@
-"""Gemeinsame Helfer: Pfade, Token, DMA-Requests, JSON-IO."""
+"""Shared helpers: paths, token, DMA requests, JSON I/O."""
 import json
 import logging
 import urllib.error
@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-DMA_VERSION = "202312"  # DMA-Endpunkte akzeptieren nur diese Version
+DMA_VERSION = "202312"  # DMA endpoints only accept this version
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger("li")
@@ -17,11 +17,11 @@ def env(key: str) -> str:
     for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
         if line.startswith(f"{key}="):
             return line.split("=", 1)[1].strip()
-    raise KeyError(f"{key} fehlt in .env")
+    raise KeyError(f"{key} missing in .env")
 
 
 def dma_get(path: str) -> dict:
-    """GET gegen api.linkedin.com/rest/...; wirft urllib.error.HTTPError weiter."""
+    """GET against api.linkedin.com/rest/...; re-raises urllib.error.HTTPError."""
     req = urllib.request.Request(f"https://api.linkedin.com/rest/{path}", headers={
         "Authorization": f"Bearer {env('LI_ACCESS_TOKEN')}",
         "LinkedIn-Version": DMA_VERSION,

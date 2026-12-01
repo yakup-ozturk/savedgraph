@@ -1,4 +1,4 @@
-# Alle Pakete editierbar installieren: pip install -r requirements.txt
+# Install all packages in editable mode: pip install -r requirements.txt
 -e ./packages/li_core
 -e ./packages/li_source
 -e ./packages/li_content

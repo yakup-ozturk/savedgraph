@@ -1,4 +1,4 @@
-"""Reichert SavedItems mit Inhalt an – mit Datei-Cache und Pause zwischen echten Abrufen."""
+"""Enriches SavedItems with content – with a file cache and a pause between real fetches."""
 import json
 import logging
 import random
@@ -32,7 +32,7 @@ def save_cached(post: Post, directory: Path | None = None) -> None:
 
 def enrich(items: list[SavedItem], fetcher: Fetcher, *, limit: int = 10, pause: tuple[float, float] = (5, 10),
            directory: Path | None = None) -> list[Post]:
-    """Gibt alle Posts zurück (Cache + neu geholt). Fehlschläge werden nicht gecacht -> nächster Lauf versucht erneut."""
+    """Returns all posts (cached + newly fetched). Failures are not cached, so the next run retries them."""
     posts, fetched = [], 0
     for item in items:
         if cached := load_cached(item.activity_id, directory):
@@ -45,9 +45,9 @@ def enrich(items: list[SavedItem], fetcher: Fetcher, *, limit: int = 10, pause: 
         fetched += 1
         post = fetcher.fetch_post(item)
         if post is None:
-            log.warning("Kein Inhalt für %s", item.url)
+            log.warning("No content for %s", item.url)
             continue
         save_cached(post, directory)
         posts.append(post)
-    log.info("%d Posts (%d neu abgerufen)", len(posts), fetched)
+    log.info("%d posts (%d newly fetched)", len(posts), fetched)
     return posts

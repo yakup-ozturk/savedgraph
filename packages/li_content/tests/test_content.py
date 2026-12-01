@@ -9,15 +9,15 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 def test_parse_json_ld_page():
     data = parse((FIXTURES / "public_post.html").read_text(encoding="utf-8"))
-    assert data["author"] == "Max Muster"
+    assert data["author"] == "John Doe"
     assert data["text"].startswith("Agentic RAG")
     assert data["images"] == ["https://media.licdn.com/img1.jpg"]
 
 
 def test_parse_og_only_page():
-    page = '<meta property="og:title" content="Erika Beispiel on LinkedIn: Hallo"><meta property="og:description" content="Text &amp; mehr">'
+    page = '<meta property="og:title" content="Jane Doe on LinkedIn: Hello"><meta property="og:description" content="Text &amp; more">'
     data = parse(page)
-    assert data["author"] == "Erika Beispiel" and data["text"] == "Text & mehr"
+    assert data["author"] == "Jane Doe" and data["text"] == "Text & more"
 
 
 def test_public_fetcher_falls_back_to_embed():
@@ -29,13 +29,13 @@ def test_public_fetcher_falls_back_to_embed():
 
     item = SavedItem(url="https://www.linkedin.com/posts/x-activity-7371234567890123456-a", activity_id="7371234567890123456")
     post = PublicFetcher(fake_fetch).fetch_post(item)
-    assert post and post.author == "Max Muster" and len(calls) == 2
-    assert post.posted_at.startswith("2025-09")  # aus der ID abgeleitet
+    assert post and post.author == "John Doe" and len(calls) == 2
+    assert post.posted_at.startswith("2025-09")  # derived from the ID
 
 
 def test_login_wall_is_not_accepted_as_post():
-    login = ('<meta property="og:title" content="Anmelden | LinkedIn">'
-             '<meta property="og:description" content="Über 500 Mio. Mitglieder | Die Plattform für Ihre berufliche Identität.">')
+    login = ('<meta property="og:title" content="Sign In | LinkedIn">'
+             '<meta property="og:description" content="1 billion members | Manage your professional identity.">')
     item = SavedItem(url="https://www.linkedin.com/feed/update/urn:li:activity:7371234567890123456", activity_id="7371234567890123456")
     assert PublicFetcher(lambda url: login).fetch_post(item) is None
 
@@ -47,7 +47,7 @@ def test_enrich_uses_cache(tmp_path):
 
     class Failing:
         def fetch_post(self, item):
-            raise AssertionError("darf nicht aufgerufen werden – alles im Cache")
+            raise AssertionError("must not be called – everything is cached")
 
     assert len(enrich(items, Failing(), directory=tmp_path)) == 5
 

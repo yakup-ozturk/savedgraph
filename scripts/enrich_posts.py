@@ -1,9 +1,9 @@
-"""Reichert gespeicherte Post-URLs über die öffentliche Post-Ansicht an (ohne Login/Cookie).
+"""Enriches saved post URLs via the public post view (no login/cookie).
 
-Quellen: data/saved_items.json (API) + data/manual_urls.txt (eine URL pro Zeile, zum Testen).
-Ergebnis-Cache: data/posts/<activity-id>.json – bereits gecachte Posts werden nicht erneut abgerufen.
+Sources: data/saved_items.json (API) + data/manual_urls.txt (one URL per line, for testing).
+Result cache: data/posts/<activity-id>.json – posts already cached are not fetched again.
 
-Aufruf: python scripts/enrich_posts.py [--limit N] [URL ...]
+Usage: python scripts/enrich_posts.py [--limit N] [URL ...]
 """
 import argparse
 import html
@@ -32,13 +32,13 @@ def activity_id(url: str) -> str | None:
 
 
 def posted_at(act_id: str) -> str:
-    """LinkedIn-IDs enthalten den Erstellzeitpunkt in den oberen 41 Bit (ms seit Epoch)."""
+    """LinkedIn IDs contain the creation time in their upper 41 bits (ms since the epoch)."""
     ms = int(act_id) >> 22
     return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).isoformat()
 
 
 def fetch_html(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "de-DE,de;q=0.9,en;q=0.8"})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8", errors="replace")
 
@@ -92,13 +92,13 @@ def enrich(url: str) -> dict:
         try:
             result = parse(fetch_html(candidate))
         except urllib.error.HTTPError as e:
-            last_error = f"HTTP {e.code} bei {candidate}"
+            last_error = f"HTTP {e.code} for {candidate}"
             continue
         if result["text"]:
             return {"url": url, "fetched_from": candidate, "activity_id": act_id,
                     "posted_at": posted_at(act_id) if act_id else result["date_published"],
                     "fetched_at": datetime.now(timezone.utc).isoformat(), **result}
-        last_error = f"kein Text gefunden bei {candidate}"
+        last_error = f"no text found at {candidate}"
     return {"url": url, "activity_id": act_id, "error": last_error}
 
 
@@ -121,16 +121,16 @@ def main() -> None:
         key = activity_id(url) or re.sub(r"\W+", "_", url)[-80:]
         if not (CACHE / f"{key}.json").exists():
             todo.append((key, url))
-    log.info("%d URLs ohne Cache, verarbeite max. %d", len(todo), args.limit)
+    log.info("%d URLs without cache, processing at most %d", len(todo), args.limit)
     for n, (key, url) in enumerate(todo[: args.limit]):
         if n:
             time.sleep(random.uniform(*PAUSE_S))
         result = enrich(url)
         if "error" in result:
-            log.warning("%s: %s", url, result["error"])  # Fehler nicht cachen -> nächster Lauf versucht erneut
+            log.warning("%s: %s", url, result["error"])  # do not cache errors -> the next run retries
             continue
         write_json(CACHE / f"{key}.json", result)
-        log.info("OK %s | %s | %d Bild(er) | %d Zeichen", key, result["author"], len(result["images"]), len(result["text"]))
+        log.info("OK %s | %s | %d image(s) | %d chars", key, result["author"], len(result["images"]), len(result["text"]))
 
 
 if __name__ == "__main__":

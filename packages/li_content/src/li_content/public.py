@@ -1,4 +1,4 @@
-"""Öffentliche Post-Ansicht (ohne Login/Cookie) parsen: JSON-LD bevorzugt, og:-Meta-Tags als Fallback."""
+"""Parse the public post view (no login/cookie): JSON-LD preferred, og: meta tags as fallback."""
 import html
 import json
 import logging
@@ -11,10 +11,11 @@ from li_core import Post, SavedItem, posted_at
 log = logging.getLogger(__name__)
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 POST_TYPES = ("SocialMediaPosting", "DiscussionForumPosting", "Article")
-# Anmelde-/Startseite statt Post (Login-Wall): Autor bzw. Text sind dann generische LinkedIn-Texte
-LOGIN_AUTHORS = {"anmelden", "sign in", "sign up", "linkedin", "registrieren", "join linkedin"}
-LOGIN_TEXT_MARKERS = ("Mio. Mitglieder", "million members", "Plattform für Ihre berufliche Identität",
-                      "professional community", "Manage your professional identity")
+# Login/landing page instead of the post (login wall): author/text are generic LinkedIn strings.
+# German variants are kept because LinkedIn localizes the page based on the visitor.
+LOGIN_AUTHORS = {"sign in", "sign up", "linkedin", "join linkedin", "anmelden", "registrieren"}
+LOGIN_TEXT_MARKERS = ("million members", "professional community", "Manage your professional identity",
+                      "Mio. Mitglieder", "Plattform für Ihre berufliche Identität")
 
 
 def is_login_wall(data: dict) -> bool:
@@ -22,7 +23,7 @@ def is_login_wall(data: dict) -> bool:
 
 
 def fetch_html(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "de-DE,de;q=0.9,en;q=0.8"})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8", errors="replace")
 
@@ -67,7 +68,7 @@ def parse(page: str) -> dict:
 
 
 class PublicFetcher:
-    """Probiert die Original-URL, danach die Embed-Ansicht. Gibt None zurück, wenn kein Text gefunden wurde."""
+    """Tries the original URL, then the embed view. Returns None if no text was found."""
 
     def __init__(self, fetch=fetch_html):
         self.fetch = fetch
@@ -80,10 +81,10 @@ class PublicFetcher:
             try:
                 data = parse(self.fetch(url))
             except urllib.error.HTTPError as e:
-                log.warning("HTTP %s bei %s", e.code, url)
+                log.warning("HTTP %s for %s", e.code, url)
                 continue
             if data["text"] and is_login_wall(data):
-                log.warning("Login-Seite statt Post bei %s", url)
+                log.warning("Login page instead of post at %s", url)
                 continue
             if data["text"]:
                 return Post(activity_id=item.activity_id, url=item.url, author=data["author"], author_url=data["author_url"],

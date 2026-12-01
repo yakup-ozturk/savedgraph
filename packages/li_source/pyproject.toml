@@ -1,7 +1,7 @@
 [project]
 name = "li-source"
 version = "0.1.0"
-description = "Liste gespeicherter LinkedIn-Posts (DMA-API, manuelle Liste, Dummy)"
+description = "List of saved LinkedIn posts (DMA API, manual list, dummy)"
 requires-python = ">=3.11"
 dependencies = ["li-core"]
 

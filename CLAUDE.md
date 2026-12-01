@@ -1,41 +1,42 @@
 # savedgraph
 
-Gespeicherte LinkedIn-Posts → Analyse (Claude Code) → vernetzte Notizen im Obsidian-Vault (Pfad: `VAULT_PATH` in `.env` bzw. `vault_path` in `config/settings.yaml`).
+Saved LinkedIn posts → analysis (Claude Code) → linked notes in an Obsidian vault (path: `VAULT_PATH` in `.env` or `vault_path` in `config/settings.yaml`).
 
-## Umgebung
-- Python ≥ 3.11 in `.venv/` (alle Pakete editierbar installiert via `pip install -r requirements.txt`). Immer mit `-X utf8`.
-- `$PY` = `.venv/Scripts/python.exe` (Windows) bzw. `.venv/bin/python`.
-- Secrets in `.env` (`LI_ACCESS_TOKEN`, `LI_CLIENT_ID`, `VAULT_PATH`) – nie ausgeben oder committen. Vorlage: `.env.example`.
-- `data/` (gitignored): `posts/` Inhalts-Cache, `analysis/` Analysen, `state.sqlite` Status, `manual_urls.txt`.
-- Optional `config/profile.md` (gitignored): persönlicher Kontext für die Analyse.
+## Environment
+- Python ≥ 3.11 in `.venv/` (all packages installed in editable mode via `pip install -r requirements.txt`). Always use `-X utf8`.
+- `$PY` = `.venv/Scripts/python.exe` (Windows) or `.venv/bin/python`.
+- Secrets in `.env` (`LI_ACCESS_TOKEN`, `LI_CLIENT_ID`, `VAULT_PATH`) – never print or commit them. Template: `.env.example`.
+- `data/` (gitignored): `posts/` content cache, `analysis/` analyses, `state.sqlite` status, `manual_urls.txt`.
+- Optional `config/profile.md` (gitignored): personal context for the analysis.
 
-## Architektur
-Pakete unter `packages/`, jedes einzeln lauffähig (`python -m <paket>`) mit eigenen Tests + Dummy-Daten. Abhängigkeiten nur Richtung `li_core`.
+## Architecture
+Packages under `packages/`, each runnable on its own (`python -m <package>`) with its own tests + dummy data. Dependencies only point towards `li_core`.
 
-| Paket | Aufgabe |
+| Package | Purpose |
 |---|---|
-| `li_core` | Modelle (`SavedItem`, `Post`, `Analysis`), IDs → Datum, Zeitraum-Parser, Config |
-| `li_source` | Liste gespeicherter Posts: `dma` (API), `manual`, `dummy` |
-| `li_content` | Autor/Text/Bilder je Post: `public` (öffentliche Ansicht, 5–10 s Pause), `dummy`; Cache |
-| `li_media` | Bilder nach `<Vault>/Assets/linkedin` |
-| `li_store` | SQLite-Status new → fetched → written |
-| `li_obsidian` | Post-/Autoren-/Themennotizen, Dashboard, Ontologie aus `config/topics.yaml` |
-| `li_mcp` | MCP-Server (`.mcp.json`): `li_list_saved`, `li_get_post`, `li_download_media` |
+| `li_core` | models (`SavedItem`, `Post`, `Analysis`), IDs → date, time range parser, config |
+| `li_source` | list of saved posts: `dma` (API), `manual`, `dummy` |
+| `li_content` | author/text/images per post: `public` (public view, 5–10 s pause), `dummy`; cache |
+| `li_media` | images to `<vault>/Assets/linkedin` |
+| `li_store` | SQLite status new → fetched → written |
+| `li_obsidian` | post/author/topic notes, dashboard, ontology from `config/topics.yaml` |
+| `li_mcp` | MCP server (`.mcp.json`): `li_list_saved`, `li_get_post`, `li_download_media` |
 | `apps/cli` | `li_insights`: `run`, `prepare`, `analyze`, `pending`, `publish`, `status`, `demo` |
 
-Analyse macht Claude Code über Skills (`.claude/skills/`): **linkedin-sync** (Ablauf) → **post-analysis** → **tech-currency-check**; **obsidian-note** für Vault-Konventionen.
+Claude Code does the analysis via skills (`.claude/skills/`): **linkedin-sync** (flow) → **post-analysis** → **tech-currency-check**; **obsidian-note** for vault conventions.
 
-## Befehle
+## Commands
 - Tests: `$PY -X utf8 -m pytest packages -q`
-- Demo: `$PY -X utf8 -m li_insights demo --vault demo/LinkedinDemo`
-- API-Status: `$PY -X utf8 scripts/probe_dma.py`
+- Demo: `$PY -X utf8 start.py --source demo`
+- API status: `$PY -X utf8 scripts/probe_dma.py`
 
-## LinkedIn-DMA-API (verifiziert)
-- Nur Header `LinkedIn-Version: 202312` funktioniert (andere → 426).
-- Gespeicherte Posts = Domain `ACTOR_SAVE_ITEM`, Zeilen `{"savedItem": "<url>", "CreatedTime": "YYYY-MM-DD HH:MM:SS"}` (nur URL + Datum, kein Inhalt).
-- 404 "No data found" = Seitenende oder Domain noch nicht verarbeitet.
-- Changelog (`fetch_changelog.py`) hält Events nur 28 Tage.
+## LinkedIn DMA API (verified)
+- Only the header `LinkedIn-Version: 202312` works (others → 426).
+- Saved posts = domain `ACTOR_SAVE_ITEM`, rows `{"savedItem": "<url>", "CreatedTime": "YYYY-MM-DD HH:MM:SS"}` (URL + date only, no content).
+- 404 "No data found" = end of pages or domain not processed yet.
+- The changelog (`fetch_changelog.py`) keeps events for 28 days only.
 
-## Konventionen
-- Läufe klein halten (`--limit 10`), keine langen blockierenden Befehle.
-- `scripts/` enthält die ersten API-Prüfskripte; neue Logik gehört in die Pakete.
+## Conventions
+- Keep runs small (`--limit 10`), no long blocking commands.
+- `scripts/` holds the first API probing scripts; new logic belongs in the packages.
+- All code, comments, docs and vault output are in English.

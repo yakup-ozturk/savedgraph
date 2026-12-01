@@ -1,7 +1,7 @@
 [project]
 name = "li-core"
 version = "0.1.0"
-description = "Gemeinsame Modelle, IDs, Zeiträume und Konfiguration"
+description = "Shared models, IDs, time ranges and configuration"
 requires-python = ">=3.11"
 dependencies = ["pyyaml"]
 

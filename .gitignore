@@ -1,11 +1,14 @@
 # Secrets
 .env
 
-# Persönliche Daten (Post-Cache, Analysen, Status) und erzeugte Vaults
+# Personal data (post cache, analyses, status) and generated vaults
 data/
 vault/
 demo/
 *.sqlite
+
+# Personal analysis context
+config/profile.md
 
 # Python
 __pycache__/
@@ -22,6 +25,3 @@ dist/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
-
-# Persönlicher Analysekontext
-config/profile.md

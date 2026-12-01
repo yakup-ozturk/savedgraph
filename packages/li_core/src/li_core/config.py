@@ -1,11 +1,11 @@
-"""Projektpfade und Einstellungen (.env + config/settings.yaml), überschreibbar per Umgebungsvariable."""
+"""Project paths and settings (.env + config/settings.yaml), overridable via environment variables."""
 import os
 from functools import lru_cache
 from pathlib import Path
 
 import yaml
 
-# packages/li_core/src/li_core/config.py -> Projektwurzel li-insights/
+# packages/li_core/src/li_core/config.py -> project root
 ROOT = Path(os.environ.get("LI_ROOT", Path(__file__).resolve().parents[4]))
 
 

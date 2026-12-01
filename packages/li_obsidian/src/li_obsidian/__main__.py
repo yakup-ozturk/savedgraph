@@ -1,7 +1,7 @@
-"""python -m li_obsidian init                    – Vault-Ordner + Dashboard anlegen
-python -m li_obsidian write <analysis.json>   – Notiz zu einer Analyse schreiben (Post muss in data/posts/ gecacht sein)
-python -m li_obsidian demo --vault <dir>      – Dummy-Notizen in einen (Test-)Vault schreiben
-python -m li_obsidian refresh                 – Themenseiten neu aufbauen (z. B. nach Änderung an topics.yaml)
+"""python -m li_obsidian init                    – create vault folders + dashboard
+python -m li_obsidian write <analysis.json>   – write the note for one analysis (post must be cached in data/posts/)
+python -m li_obsidian demo --vault <dir>      – write dummy notes into a (test) vault
+python -m li_obsidian refresh                 – rebuild topic pages (e.g. after editing topics.yaml)
 """
 import argparse
 import json
@@ -26,18 +26,18 @@ def main() -> None:
         print("\n".join(refresh_topics(vault, TopicIndex.load())))
     elif args.cmd == "init":
         init_vault(vault)
-        print(f"Vault vorbereitet: {vault}")
+        print(f"Vault prepared: {vault}")
     elif args.cmd == "write":
         analysis = from_dict(Analysis, json.loads(args.analysis.read_text(encoding="utf-8")))
         post = load_cached(analysis.activity_id)
         if not post:
-            raise SystemExit(f"Post {analysis.activity_id} nicht in data/posts/ – erst Pipeline 'prepare' laufen lassen")
+            raise SystemExit(f"Post {analysis.activity_id} not in data/posts/ – run the pipeline step 'prepare' first")
         print(write_post(vault, post, analysis))
     else:
         raw = json.loads(files("li_obsidian").joinpath("fixtures/dummy_analyses.json").read_text(encoding="utf-8"))
         for data in raw:
             analysis = from_dict(Analysis, data)
-            post = Post(activity_id=analysis.activity_id, url="https://www.linkedin.com/", author="Dummy Autor",
+            post = Post(activity_id=analysis.activity_id, url="https://www.linkedin.com/", author="Dummy Author",
                         text=analysis.summary, posted_at="2026-10-01", saved_at="2026-10-02")
             print(write_post(vault, post, analysis))
 

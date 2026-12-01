@@ -1,70 +1,70 @@
-# LinkedIn-API freischalten
+# Enabling the LinkedIn API
 
-Die normalen LinkedIn-APIs geben gespeicherte Posts **nicht** heraus. Der einzige offizielle Weg ist die **Member Data Portability API**. LinkedIn stellt sie wegen des EU Digital Markets Act (DMA) bereit, und zwar nur für Mitglieder in **EU/EWR und der Schweiz**. Für den Eigengebrauch ist sie *self-serve*, also ohne Prüfung durch LinkedIn freischaltbar.
+LinkedIn's regular APIs do **not** expose saved posts. The only official way is the **Member Data Portability API**, which LinkedIn provides because of the EU Digital Markets Act (DMA) – for members located in the **EU/EEA and Switzerland**. For personal use it is *self-serve*: no review by LinkedIn is required.
 
-## 1. App anlegen
+## 1. Create an app
 
-Im [LinkedIn Developer Portal](https://www.linkedin.com/developers/apps) auf **Create app** klicken. Als LinkedIn-Page die Standardseite **„Member Data Portability (Member) Default Company“** wählen. Nur mit dieser Seite lässt sich das Produkt in Schritt 2 anfordern.
+In the [LinkedIn Developer Portal](https://www.linkedin.com/developers/apps) click **Create app**. As the LinkedIn Page, select the default page **"Member Data Portability (Member) Default Company"** – only with this page can you request the product in step 2.
 
-## 2. Produkt anfordern
+## 2. Request the product
 
-In der App unter **Products** das Produkt **Member Data Portability API (Member)** wählen, auf *Request access* klicken und die Bedingungen akzeptieren. Der Zugriff wird danach direkt gewährt.
+In your app go to **Products**, choose **Member Data Portability API (Member)**, click *Request access* and accept the terms. Access is granted right away.
 
-## 3. Token erzeugen
+## 3. Generate a token
 
-Mit dem [OAuth Token Generator](https://www.linkedin.com/developers/tools/oauth/token-generator) die App auswählen, den Scope **`r_dma_portability_self_serve`** anhaken und zustimmen. Den Token in `.env` als `LI_ACCESS_TOKEN` eintragen.
+Open the [OAuth Token Generator](https://www.linkedin.com/developers/tools/oauth/token-generator), select your app, tick the scope **`r_dma_portability_self_serve`** and give your consent. Put the token into `.env` as `LI_ACCESS_TOKEN`.
 
-- Member-Tokens laufen ab (bei LinkedIn typischerweise nach 60 Tagen). Danach einfach einen neuen erzeugen.
-- Die Scope-Bezeichnung ist in LinkedIns Dokumentation nicht einheitlich (`r_dma_portability_self_serve` bzw. `r_dma_portability_member`). Maßgeblich ist, was der Token Generator für deine App anbietet.
+- Member tokens expire (at LinkedIn typically after 60 days) – then simply generate a new one.
+- LinkedIn's documentation is not consistent about the scope name (`r_dma_portability_self_serve` vs. `r_dma_portability_member`). What counts is what the Token Generator offers for your app.
 
-## 4. Auf die Datenaufbereitung warten
+## 4. Wait for the data to be processed
 
-Nach der ersten Zustimmung bereitet LinkedIn deine historischen Daten auf. Bis das fertig ist, antwortet die API mit `404 No data found`. Den Stand prüft:
+After your first consent LinkedIn processes your historical data. Until then the API answers with `404 No data found`. Check the status with:
 
 ```bash
 python -X utf8 scripts/probe_dma.py
 ```
 
-Sobald `ACTOR_SAVE_ITEM ✅ bereit` erscheint, kann es losgehen.
+Once `ACTOR_SAVE_ITEM ✅ ready` shows up, you are good to go.
 
 ---
 
-## On behalf of (OBO): wie der Zugriff funktioniert
+## On behalf of (OBO): how access works
 
-![OBO-Ablauf](../assets/obo-flow.svg)
+![OBO flow](../assets/obo-flow.svg)
 
-Die App hat **keine eigenen Rechte** auf LinkedIn-Daten. Sie handelt ausschließlich **im Auftrag eines Mitglieds**, das ausdrücklich zugestimmt hat, und sieht nur dessen Daten (OAuth 2.0, 3-legged).
+The app has **no rights of its own** on LinkedIn data. It acts exclusively **on behalf of a member** who has explicitly consented, and only sees that member's data (OAuth 2.0, 3-legged).
 
-- **Der Token ist der Auftrag.** Er verbindet *ein* Mitglied mit *einer* App und *einem* Scope. Wer ihn besitzt, liest die Daten dieses Mitglieds. Deshalb gehört er nur in `.env`.
-- **Self-Serve (Member) oder 3rd Party:** Im Self-Serve-Modus bist du Entwickler und Mitglied zugleich. Eine App, die Daten *anderer* Mitglieder abrufen soll, braucht das Produkt *Member Data Portability API (3rd Party)*, und das setzt ein Review durch LinkedIn voraus.
-- **Nur Lesen:** Es wird nichts gepostet, geliked oder verändert.
-- **Widerruf:** Die Zustimmung lässt sich jederzeit in den LinkedIn-Einstellungen zurückziehen. Danach ist der Token wertlos.
+- **The token is the mandate.** It binds *one* member to *one* app and *one* scope. Whoever holds it can read that member's data – which is why it only lives in `.env`.
+- **Self-serve (Member) vs. 3rd party:** in self-serve mode you are developer and member at the same time. An app that should read data of *other* members needs the product *Member Data Portability API (3rd Party)*, which requires a review by LinkedIn.
+- **Read-only:** nothing is posted, liked or changed.
+- **Revocation:** consent can be withdrawn at any time in your LinkedIn settings – the token then becomes worthless.
 
 ---
 
-## Technische Details (erprobt)
+## Technical details (verified)
 
 | | |
 |---|---|
 | Endpoint | `GET https://api.linkedin.com/rest/memberSnapshotData?q=criteria&domain=ACTOR_SAVE_ITEM&start=<n>` |
-| Header | `Authorization: Bearer <token>`, `LinkedIn-Version: 202312` (andere Versionen liefern `426`) |
-| Antwortzeile | `{"savedItem": "<Post-URL>", "CreatedTime": "2026-11-15 14:01:54"}` |
-| Paging | `start` = Seitenindex; `404 No data found` = Seitenende |
-| Changelog | `memberChangeLogs` hält Ereignisse nur **28 Tage** (`scripts/fetch_changelog.py`) |
+| Headers | `Authorization: Bearer <token>`, `LinkedIn-Version: 202312` (other versions return `426`) |
+| Response row | `{"savedItem": "<post URL>", "CreatedTime": "2026-11-15 14:01:54"}` |
+| Paging | `start` = page index; `404 No data found` = end of pages |
+| Changelog | `memberChangeLogs` keeps events for **28 days** only (`scripts/fetch_changelog.py`) |
 
-### Warum zusätzlich die öffentliche Post-Ansicht?
+### Why the public post view as well?
 
-Die API liefert **nur die URL und das Speicherdatum**, keinen Text, keinen Autor und keine Bilder. `li_content` liest diese Angaben deshalb aus der **öffentlichen, nicht eingeloggten Ansicht** des Posts (strukturierte Metadaten `JSON-LD` bzw. `og:`):
+The API returns **only the URL and the save date** – no text, no author, no images. `li_content` therefore reads them from the **public, logged-out view** of the post (structured metadata `JSON-LD` / `og:`):
 
-- kein Login, keine Cookies,
-- 5–10 Sekunden Pause zwischen Abrufen, standardmäßig höchstens 10 neue Posts pro Runde,
-- Posts, die nicht öffentlich sind, werden als `failed` markiert.
+- no login, no cookies,
+- a 5–10 second pause between fetches, at most 10 new posts per round by default,
+- posts that are not public are marked as `failed`.
 
-Das Veröffentlichungsdatum wird aus der Activity-ID berechnet: Die oberen 41 Bit einer LinkedIn-ID sind ein Zeitstempel in Millisekunden.
+The publication date is computed from the activity ID: the upper 41 bits of a LinkedIn ID are a timestamp in milliseconds.
 
-## Quellen
+## Sources
 
 - [Member Data Portability (Member)](https://learn.microsoft.com/en-us/linkedin/dma/member-data-portability/member-data-portability-member)
 - [Member Snapshot API](https://learn.microsoft.com/en-us/linkedin/dma/member-data-portability/shared/member-snapshot-api)
 - [Member Changelog API](https://learn.microsoft.com/en-us/linkedin/dma/member-data-portability/shared/member-changelog-api)
-- [LinkedIn-Hilfe: Member portability APIs](https://www.linkedin.com/help/linkedin/answer/a6214075)
+- [LinkedIn Help: Member portability APIs](https://www.linkedin.com/help/linkedin/answer/a6214075)
